@@ -81,13 +81,16 @@
     }
     document.title = current === home ? initialTitle : $('h1', current).textContent + ' — 곽래영';
     html.classList.add('ready');
+    const back = action === 'history' ? history.state : null;
     if (action !== 'load' || story) {
-      target.tabIndex = -1;
-      target.focus({ preventScroll: true });
+      const opener = next === home && back?.project
+        ? all('.feature', home).find(link => link.hash === back.project) : null;
+      if (!opener) target.tabIndex = -1;
+      (opener || target).focus({ preventScroll: true });
     }
     const behavior = !reduced.matches && !changed && action === 'click' ? 'smooth' : 'instant';
-    if (action === 'history' && Number.isFinite(history.state?.returnY)) {
-      scrollTo({ top: history.state.returnY, behavior: 'instant' });
+    if (Number.isFinite(back?.returnY)) {
+      scrollTo({ top: back.returnY, behavior: 'instant' });
     } else if (scrollToTop) {
       scrollTo({ top: 0, behavior });
     } else {
@@ -101,9 +104,9 @@
     const hash = a.hash === '#top' || a.hash === '#main' ? '#' + current.id : a.hash;
     if (location.hash !== hash) {
       try {
-        if (a.classList.contains('scene-jump')) {
-          history.replaceState({ ...history.state, returnY: scrollY }, '', location.href);
-        }
+        // Save the page we are leaving before the next view changes its height.
+        const project = a.classList.contains('feature') ? hash : null;
+        history.replaceState({ ...history.state, returnY: scrollY, project }, '', location.href);
         history.pushState(null, '', hash);
       }
       catch { location.hash = hash; }
@@ -112,6 +115,111 @@
   }));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('hashchange', () => route(location.hash, 'history'));
+
+  // Drawing a running <img> onto a canvas only retrieves the first GIF frame.
+  // The portfolio GIFs use cumulative, transparent patches. Give each patch its
+  // own GIF header so the browser decodes it, then composite it at its offset.
+  function splitGif(bytes) {
+    const word = i => bytes[i] | (bytes[i + 1] << 8);
+    const tableSize = flags => flags & 128 ? 3 * (2 << (flags & 7)) : 0;
+    function skipBlocks(i) {
+      while (bytes[i]) i += 1 + bytes[i];
+      if (i >= bytes.length) throw new Error('Incomplete GIF block');
+      return i + 1;
+    }
+    const frames = [];
+    let offset = 13 + tableSize(bytes[10]);
+    const header = bytes.slice(0, offset);
+    let control = new Uint8Array();
+    while (offset < bytes.length && bytes[offset] !== 0x3b) {
+      const start = offset;
+      if (bytes[start] === 0x21) {
+        offset = skipBlocks(start + 2);
+        if (bytes[start + 1] === 0xf9) control = bytes.subarray(start, offset);
+        continue;
+      }
+      // Unsupported disposal modes use the native animated image fallback.
+      if (bytes[start] !== 0x2c || ((control[3] >> 2) & 7) > 1) {
+        throw new Error('Unsupported GIF frame');
+      }
+      const descriptor = bytes.slice(start, start + 10);
+      offset = skipBlocks(start + 11 + tableSize(descriptor[9]));
+      header.set(descriptor.subarray(5, 9), 6);
+      descriptor.fill(0, 1, 5);
+      const data = new Blob([header, control, descriptor, bytes.subarray(start + 10, offset),
+        new Uint8Array([0x3b])], { type: 'image/gif' });
+      const delay = (control[4] | (control[5] << 8)) * 10;
+      frames.push({ x: word(start + 1), y: word(start + 3), delay: delay || 100, data });
+      control = new Uint8Array();
+    }
+    if (!frames.length) throw new Error('Empty GIF');
+    return { width: word(6), height: word(8), frames };
+  }
+
+  function playGif(canvas, url, ready, fallback) {
+    const request = new AbortController();
+    const { signal } = request;
+    const context = canvas.getContext('2d');
+    let frames, pending, timer, due = 0, remaining = 0, paused = false;
+
+    function schedule() {
+      if (paused || !pending) return;
+      timer = setTimeout(paint, Math.max(0, due - performance.now()));
+    }
+    async function prepare(index) {
+      const bitmap = await createImageBitmap(frames[index].data);
+      if (signal.aborted) return bitmap.close();
+      pending = { index, bitmap };
+      schedule();
+    }
+    function paint() {
+      const { index, bitmap } = pending;
+      pending = null;
+      const frame = frames[index];
+      due = performance.now() + frame.delay;
+      if (!index) context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(bitmap, frame.x, frame.y);
+      bitmap.close();
+      if (canvas.hidden) ready();
+      // Keep only the next patch decoded, even for the full-size desktop GIFs.
+      prepare((index + 1) % frames.length).catch(fail);
+    }
+    function fail() {
+      if (!signal.aborted) fallback();
+    }
+    async function load() {
+      if (!context || !window.createImageBitmap) return fallback();
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error('GIF unavailable');
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (signal.aborted) return;
+      const gif = splitGif(bytes);
+      canvas.width = gif.width;
+      canvas.height = gif.height;
+      frames = gif.frames;
+      await prepare(0);
+    }
+    load().catch(fail);
+    return {
+      toggle() {
+        paused = !paused;
+        if (paused) {
+          clearTimeout(timer);
+          remaining = Math.max(0, due - performance.now());
+        } else {
+          due = performance.now() + remaining;
+          schedule();
+        }
+        return paused;
+      },
+      stop() {
+        request.abort();
+        clearTimeout(timer);
+        pending?.bitmap.close();
+      }
+    };
+  }
+
   // The detail view and the dialog share one selector, one GIF and one caption.
   const reels = all('.reel').map(root => {
     const project = root.closest('.case');
@@ -119,6 +227,7 @@
     const scenes = all('[data-gif]', root);
     const image = $('.display img', root);
     const canvas = $('canvas', root);
+    const mask = $('.chat-mask', root);
     const still = $('.still', root);
     const description = $('.scene-description', root);
     const implementation = $('.scene-jump', root);
@@ -127,21 +236,25 @@
     const show = $('.expand', root);
     let selected = 0;
     let loaded = -1;
-    let frozen = false;
+    let player;
 
-    function setStill(value) {
-      if (value && (!image.complete || !image.naturalWidth)) return;
-      if (value) {
-        canvas.width = image.naturalWidth;
-        canvas.height = image.naturalHeight;
-        canvas.getContext('2d').drawImage(image, 0, 0);
-      }
-      frozen = value;
-      image.hidden = value;
-      canvas.hidden = !value;
-      $('span', still).textContent = value ? '반복 재생' : '정지 화면';
-      $('use', still).setAttribute('href', value ? '#i-play' : '#i-pause');
-      still.setAttribute('aria-label', value ? '시연 반복 재생' : '정지 화면 보기');
+    function updateControl(paused) {
+      const label = paused ? '이어 재생' : '일시정지';
+      $('span', still).textContent = label;
+      $('use', still).setAttribute('href', paused ? '#i-play' : '#i-pause');
+      still.setAttribute('aria-label', '시연 ' + label);
+    }
+    function reset() {
+      player?.stop();
+      player = null;
+      image.removeAttribute('src');
+      image.hidden = canvas.hidden = true;
+      mask?.setAttribute('hidden', '');
+      still.disabled = true;
+      still.hidden = false;
+      error.hidden = true;
+      updateControl(false);
+      loaded = -1;
     }
     function render(storyId) {
       if (storyId) {
@@ -150,11 +263,7 @@
       }
       const active = viewer.open ? viewer.contains(root) : current === project;
       if (!active) {
-        if (loaded !== -1) {
-          image.removeAttribute('src');
-          loaded = -1;
-          setStill(false);
-        }
+        if (loaded !== -1) reset();
         return;
       }
       const scene = scenes[selected];
@@ -162,18 +271,26 @@
         $('#position').textContent = (selected + 1) + ' / ' + scenes.length;
       }
       if (loaded === selected) return;
+      reset();
       scenes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
       description.textContent = scene.dataset.caption;
       const name = scene.textContent.slice(2).trim();
       image.alt = name + ' 시연';
+      canvas.setAttribute('aria-label', image.alt);
       topic.textContent = scene.dataset.topic;
       implementation.href = '#' + scene.dataset.story;
       implementation.setAttribute('aria-label', name + ' 구현 보기, ' + scene.dataset.topic);
-      still.disabled = true;
-      error.hidden = true;
-      setStill(false);
       loaded = selected;
-      image.src = scene.dataset.gif;
+      player = playGif(canvas, scene.dataset.gif, () => {
+        canvas.hidden = false;
+        mask?.toggleAttribute('hidden', scene.dataset.story !== 'rent-chat');
+        still.disabled = false;
+      }, () => {
+        // Keep the original looping GIF usable when a local file blocks fetch.
+        canvas.hidden = true;
+        still.hidden = true;
+        image.src = scene.dataset.gif;
+      });
     }
     function select(index) {
       selected = (index + scenes.length) % scenes.length;
@@ -194,14 +311,19 @@
       homeSlot.style.minHeight = '';
       render();
     }
-    image.addEventListener('load', () => { still.disabled = false; });
+    image.addEventListener('load', () => {
+      if (!image.hasAttribute('src')) return;
+      image.hidden = false;
+      mask?.toggleAttribute('hidden', scenes[loaded].dataset.story !== 'rent-chat');
+    });
     image.addEventListener('error', () => {
       if (!image.hasAttribute('src')) return;
       image.hidden = true;
+      mask?.setAttribute('hidden', '');
       error.hidden = false;
       still.disabled = true;
     });
-    still.addEventListener('click', () => setStill(!frozen));
+    still.addEventListener('click', () => updateControl(player.toggle()));
     show.addEventListener('click', open);
     scenes.forEach((button, i) => {
       button.addEventListener('click', () => select(i));

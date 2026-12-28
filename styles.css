@@ -405,6 +405,7 @@ html:not(.js) :is(#theme,#copy-email,.switch,.preview,.demo-label){display:none}
 .web-reel .frame{width:100%;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #59301719,0 1px 3px #6733001a;background:#f9fafb;border:1px solid #ffffffa1}
 .web-reel .frame::before{content:'';display:block;width:7px;height:7px;margin:10px 0 10px 14px;border-radius:50%;background:#ff8b7b;box-shadow:13px 0 #ffd16a,26px 0 #54ce9a}
 .web-reel .display{aspect-ratio:16/9}
+.chat-mask{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .web-reel .scene-description{min-height:3.5em}
 .load-error{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:14px;text-align:center;padding:12px}
 #viewer{width:min(94vw,928px);padding:16px 22px;border-radius:22px;overscroll-behavior:contain}
@@ -704,7 +705,7 @@ html:not(.js) .arch-view+.arch-view{margin-top:32px}
 .project-card .cap{margin:14px 0 2px}
 .project-card .cap h3{font-size:clamp(24px,2.2vw,30px)}
 .project-card .project-kind{font-size:17px;color:var(--text);line-height:1.55}
-.card-role{gap:10px;align-items:baseline;line-height:1.62;margin-top:17px;color:var(--ink);font-weight:600}
+.card-role{gap:10px;align-items:baseline;line-height:1.62;margin-top:17px;color:var(--ink);font-weight:600;text-wrap:balance}
 .card-role span{font-size:13px;color:var(--accent);flex:none}
 .project-card .card-result{margin:7px 0 17px;font-size:15px;line-height:1.75}
 .project-card .tags{margin-top:auto}
