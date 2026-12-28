@@ -6,11 +6,11 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>곽래영 — 백엔드 개발과 데이터베이스 운영</title>
-  <meta name="description" content="곽래영의 개발 포트폴리오. 작은 차이도 그냥 넘기지 않습니다. 조건을 하나씩 바꿔 가며 원인을 찾습니다.">
+  <meta name="description" content="곽래영의 백엔드 개발과 데이터베이스 운영 포트폴리오. Oracle DB 운영과 데이터 적재 경험, 음성 길찾기와 중고 물품 대여 서비스의 구현 과정을 소개합니다.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="곽래영 — Backend &amp; Data">
+  <meta property="og:title" content="곽래영 — 백엔드 개발과 데이터베이스 운영">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="작은 차이도 그냥 넘기지 않습니다. 조건을 하나씩 바꿔 가며 원인을 찾습니다.">
+  <meta property="og:description" content="작은 차이도 그냥 넘기지 않습니다. 원인을 찾고, 해결됐는지 끝까지 확인합니다.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script>
     document.documentElement.classList.add('js');
@@ -18,7 +18,7 @@
       if (localStorage.getItem('gwakry-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script defer src="app.js?v=8"></script>
 </head>
 <body id="top">
@@ -28,6 +28,9 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9.2 9.2 0 1 1-10-10 7.4 7.4 0 0 0 10 10Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m-15.6 0 1.5-1.5M18.3 5.7l1.5-1.5"/></symbol>
+  <symbol id="i-data-check" viewBox="0 0 28 28"><ellipse cx="12" cy="6" rx="9" ry="3.6"/><path d="M3 6v14c0 2 4 3.6 9 3.6m9-17.6v6M3 13c0 2 4 3.6 9 3.6"/><circle cx="20" cy="20" r="6"/><path d="m17.5 20 1.7 1.7 3.3-3.5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 28 28"><path d="M14 6V3H3v17h3M6 8h5M6 12h3M14 8h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H13a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM15.5 13H21m-5.5 4H21m-5.5 4h2.2"/></symbol>
+  <symbol id="i-detection" viewBox="0 0 28 28"><path d="M3 9V5a2 2 0 0 1 2-2h4m10 0h4a2 2 0 0 1 2 2v4m0 10v4a2 2 0 0 1-2 2h-4M9 25H5a2 2 0 0 1-2-2v-4M22 13.5c-2.5 3.7-5 5.5-8 5.5s-5.5-1.8-8-5.5C8.5 10 11 8.5 14 8.5s5.5 1.5 8 5z"/><circle cx="14" cy="13.8" r="2.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2"/></symbol>
   <symbol id="i-git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.6 11.6 0 0 0 8.33 23.2c.58.1.79-.24.79-.55v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.61.23 2.79.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.66.8.55A11.6 11.6 0 0 0 12 .6Z"/></symbol>
@@ -68,7 +71,7 @@
       GwakRY
     </a>
     <nav aria-label="주요 메뉴">
-      <a href="#projects">프로젝트</a><a href="#experience">실무 경험</a><a href="#skills">기술 스택</a><a href="#about">소개</a><a href="#contact">연락처</a>
+      <a href="#experience">실무 경험</a><a href="#projects">프로젝트</a><a href="#skills">기술 스택</a><a href="#about">소개</a><a href="#contact">연락처</a>
     </nav>
     <div class="tools">
       <a href="https://github.com/GwakRY" target="_blank" rel="noopener noreferrer" aria-label="GitHub 프로필 새 창에서 열기"><svg class="icon"><use href="#i-git"/></svg><span>GitHub</span><svg class="icon ext"><use href="#i-up-right"/></svg></a>
@@ -80,18 +83,113 @@
 <div id="home" class="page wrap">
   <section class="hero" aria-labelledby="name">
     <div class="intro">
-      <p class="eyebrow">Backend &amp; Data</p>
+      <p class="eyebrow">Backend Development &amp; Database Operations</p>
       <h1 id="name">곽래영<span class="stop">.</span></h1>
-      <p class="lead">작은 차이도 그냥 넘기지 않습니다. <br>조건을 하나씩 바꿔 가며 원인을 찾습니다.</p>
+      <p class="lead">작은 차이도 그냥 넘기지 않습니다.<br>원인을 찾고, 해결됐는지 끝까지 확인합니다.</p>
+      <p class="current-role"><span>현재 <strong>한국지식재산연구원</strong>에서</span> <span>Oracle DB 운영과 데이터 적재를 맡고 있습니다.</span></p>
       <div class="actions">
-        <a class="button" href="#projects">프로젝트 보기 <svg class="icon down"><use href="#i-arrow"/></svg></a>
-        <a class="textlink" href="#experience">실무 경험 보기 <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="button" href="#experience">실무 경험 보기 <svg class="icon down"><use href="#i-arrow"/></svg></a>
+        <a class="textlink" href="#projects">프로젝트 보기 <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="pdf-download" href="assets/portfolio.pdf" download="곽래영_포트폴리오.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PDF 다운로드</a>
       </div>
     </div>
     <div class="art" aria-hidden="true">
       <img class="light" src="assets/stack.svg" alt="" width="700" height="500">
       <img class="dark" src="assets/wave.svg" alt="" width="700" height="500">
+    </div>
+  </section>
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <h2 id="experience-title">실무 경험<span class="count">03</span></h2>
+    <div class="jobs">
+      <details>
+        <summary>
+          <span class="employer">
+            <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-data-check"/></svg></span>
+            <span class="org"><strong>한국지식재산연구원</strong><span>경제산업연구실 전문연구원 · 계약직</span><span class="period">2026.11 – 현재</span></span>
+          </span>
+          <span class="work-summary"><strong class="job-area">Oracle DB 운영과 데이터 적재</strong><span class="outcome">입력 길이 제한으로 빠진 행만 다시 적재했습니다. 갱신 실패 시 기존 행이 유지되도록 스크립트를 수정했습니다.</span></span>
+          <span class="results results-text">
+            <span><span>SQL*Loader</span><b>선별 재적재</b></span>
+            <span><span>SQL*Plus</span><b>오류 시 롤백</b></span>
+          </span>
+          <span class="disclosure"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></span>
+        </summary>
+        <div class="explain">
+          <p>연구용 서버와 Oracle DB의 계정, 권한, 저장 공간을 관리합니다. 지식재산 데이터를 적재한 뒤 원천 자료와 대조하고 분석에 필요한 항목과 예외를 테이블 명세서에 정리합니다.</p>
+          <h3>긴 텍스트를 담을 수 있는 CLOB인데 왜 일부 행이 빠졌을까?</h3>
+          <p>SQL*Loader 로그에서 필드 길이 초과 오류를 발견했습니다. 실패한 행을 원본과 대조해 보니 <strong class="key">제어 파일의 입력 길이가 원문보다 짧아</strong> DB에 저장하기 전에 적재가 실패했습니다. 이미 들어간 행이 중복되지 않도록 실패한 행만 다시 처리했습니다.</p>
+          <ol class="load-steps" aria-label="SQL*Loader 적재 누락 해결 과정">
+            <li><span>01</span><strong>오류 원인 확인</strong><span>실패 행과 원본 대조</span></li>
+            <li><span>02</span><strong>입력 길이 조정</strong><span>실패한 행만 다시 적재</span></li>
+            <li><span>03</span><strong>적재 결과 검증</strong><span>적재 로그와 행 수 대조</span></li>
+          </ol>
+          <h3>갱신에 실패해도 기존 행은 남도록</h3>
+          <p>기존 행을 삭제한 뒤 새 행을 넣는 갱신 스크립트를 점검했습니다. 삽입에 실패해도 삭제가 확정될 수 있어 SQL*Plus에서 <strong class="key">오류가 나면 앞선 삭제까지 롤백</strong>하고 실패 상태로 종료하도록 수정했습니다. 테스트 테이블에서 삽입 오류를 일으켜 기존 행이 남고 셸이 실패를 감지하는지 확인했습니다.</p>
+          <ul class="tags"><li>Oracle</li><li>SQL*Loader</li><li>SQL*Plus</li><li>Shell</li></ul>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="employer">
+            <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
+            <span class="org"><strong>주택도시보증공사</strong><span>디지털혁신추진단TF 인턴</span><span class="period">2026.08 – 2026.10</span></span>
+          </span>
+          <span class="work-summary"><strong class="job-area">차세대 보증 업무시스템 검증</strong><span class="outcome">계약일자와 계약금액이 다른 사례를 찾아 재현 조건을 전달했습니다. 수정 후 두 시스템의 값을 다시 대조했습니다.</span></span>
+          <span class="results">
+            <span><span>보증상품</span><b>5<small>종</small></b></span>
+            <span><span>하루 검증량</span><b><small>약 </small>50~100<small>건</small></b></span>
+          </span>
+          <span class="disclosure"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></span>
+        </summary>
+        <div class="explain">
+          <p>주택분양보증과 임대보증금보증 등 보증상품 5종을 검증했습니다. 상품별로 신청부터 심사와 발급까지 업무 순서를 따라가며 두 시스템의 화면을 비교했습니다.</p>
+          <h3>같은 보증 건의 계약일자와 계약금액이 달랐습니다.</h3>
+          <p>업무 단계가 달라 생긴 차이인지 확인하기 위해 <strong class="key">보증관리번호와 조회 조건을 맞춰</strong> 다시 조회했습니다. 같은 상품의 다른 건에서도 두 값이 달라지는지 살폈습니다.</p>
+          <figure class="system-check">
+            <figcaption>동일한 보증 건의 발급 결과 비교</figcaption>
+            <div class="system-pair">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>기존 시스템</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>차세대 시스템</span>
+            </div>
+            <div class="checked-fields"><span>불일치 항목</span><strong>계약일자</strong><strong>계약금액</strong></div>
+          </figure>
+          <p>담당자가 차이를 재현할 수 있도록 해당 화면과 두 시스템의 값을 나란히 정리해 전달했습니다. 수정 완료 안내를 받은 뒤 <strong class="key">처음 발견한 건과 같은 상품의 다른 건</strong>을 다시 대조했습니다.</p>
+          <ul class="tags"><li>업무 시나리오 검증</li><li>데이터 정합성</li><li>재검증</li></ul>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="employer">
+            <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-detection"/></svg></span>
+            <span class="org"><strong>아이나비시스템즈</strong><span>맵플랫폼개발 인턴</span><span class="period">2025.08 – 2025.09</span></span>
+          </span>
+          <span class="work-summary"><strong class="job-area">YOLO11로 실내 안내도 심볼 10종 탐지</strong><span class="outcome">Python으로 라벨 좌표 검사를 자동화하고 학습 입력 크기별로 작은 심볼의 오인식과 검출 누락을 비교했습니다.</span></span>
+          <span class="results"><span class="sr-only">최종 모델 검증 결과, 학습 입력 크기 1024</span>
+            <span><span>mAP@0.5</span><b>0.93</b></span>
+            <span><span>mAP@0.5:0.95</span><b>0.85</b></span>
+          </span>
+          <span class="disclosure"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></span>
+        </summary>
+        <div class="explain work">
+          <p>실내 안내도에서 계단, 엘리베이터, 에스컬레이터 등 <strong class="key">심볼 10종을 탐지</strong>하도록 YOLO11을 파인튜닝했습니다. 기울어진 심볼도 방향에 맞춰 표시하는 회전 경계 상자(OBB) 모델을 사용했습니다.</p>
+          <h3>학습 데이터 준비와 라벨 검수</h3>
+          <p>OpenCV로 안내도를 흑백으로 변환했습니다. Python으로 이미지와 라벨 파일의 짝이 맞는지, 상자 좌표가 이미지 범위를 벗어나지 않는지 검사했습니다. 좌표가 맞아도 심볼 종류가 틀릴 수 있어 <strong class="key">원본 위에 상자와 분류명을 그려</strong> 직접 대조했습니다. 잘못된 라벨을 고친 뒤 같은 검사를 다시 실행했습니다.</p>
+          <h3>작은 심볼의 오인식과 검출 누락 비교</h3>
+          <p>라벨을 고친 뒤에도 작은 심볼에서 계단과 사람 모양이 잘 구분되지 않았습니다. 학습 데이터와 초기 가중치, 배치 크기를 고정하고 <strong class="key">학습 입력 크기 640과 960을</strong> 비교했습니다. 같은 검증 조건에서 혼동행렬과 예측 이미지를 대조하니 960에서 두 심볼을 바꿔 인식하거나 놓치는 경우가 줄었습니다.</p>
+          <h3>공유 GPU에서 중단된 학습 재개</h3>
+          <p>학습이 메모리 부족으로 멈췄을 때 오류 로그와 <code>nvidia-smi</code>로 GPU 메모리 사용량과 실행 중인 작업을 확인했습니다. 가용 메모리에 맞춰 배치 크기를 조정했습니다. 학습을 다시 실행한 뒤 로그와 메모리 사용량을 보며 정상적으로 진행되는지 확인했습니다.</p>
+          <h3>오류 유형별 분석과 팀 공유</h3>
+          <p>처음에는 주간 발표에서 전체 성능 지표를 중심으로 설명했습니다. 담당자 의견을 듣고 예측 이미지에서 <strong class="key">잘못 분류한 심볼과 놓친 심볼</strong>을 나눠 보여줬습니다. 라벨을 고칠지 학습 조건을 바꿀지 판단한 근거를 함께 제시했습니다.</p>
+          <div class="evaluation">
+            <p><strong>최종 모델 검증 결과</strong><br>심볼 10종 · 학습 입력 크기 1024</p>
+            <dl>
+              <div><dt>mAP@0.5</dt><dd><meter min="0" max="1" value="0.93" aria-hidden="true"></meter>0.93</dd></div>
+              <div><dt>mAP@0.5:0.95</dt><dd><meter min="0" max="1" value="0.85" aria-hidden="true"></meter>0.85</dd></div>
+            </dl>
+          </div>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLO11 OBB</li><li>Linux</li></ul>
+        </div>
+      </details>
     </div>
   </section>
   <section id="projects" class="section">
@@ -177,56 +275,6 @@
           <p><strong>2026.10 후속 보완</strong>　Echo 서버가 실제로 읽은 바이트 수만큼 응답하고, <strong class="key">일부만 전송되면 남은 데이터를 이어서 보내도록</strong> 수정했습니다. 클라이언트는 예상한 응답 길이를 채우기 전에 연결이 닫히면 수신을 멈추고 불완전한 응답으로 처리합니다.</p>
           <ul class="tags"><li>C</li><li>Linux</li><li>TCP/IP</li></ul>
           <a class="source" href="https://github.com/GwakRY/tcp-socket-programming">GitHub에서 코드 보기 <svg class="icon"><use href="#i-up-right"/></svg></a>
-        </div>
-      </details>
-    </div>
-  </section>
-  <section id="experience" class="section">
-    <h2>실무 경험<span class="count">03</span></h2>
-    <div class="list jobs">
-      <details>
-        <summary><span class="period">2026.11 – 현재</span>
-          <span class="org"><strong>한국지식재산연구원</strong><span>경제산업연구실 전문연구원 · 계약직</span></span>
-          <span class="summary"><span class="job-area">Oracle DB 운영과 데이터 적재</span><span class="outcome">누락된 행만 다시 적재했습니다. 갱신 스크립트에 <b>롤백을 추가</b>하고 오류 테스트에서 기존 행이 유지되는지 확인했습니다.</span></span><svg class="icon plus"><use href="#i-plus"/></svg></summary>
-        <div class="explain">
-          <p>연구용 서버와 Oracle DB의 계정, 권한, 저장 공간을 관리합니다. 지식재산 데이터를 적재한 뒤 원천 자료와 대조하고 분석에 필요한 항목과 예외를 테이블 명세서에 정리합니다.</p>
-          <h3>길이 제한에 걸린 행만 골라 다시 적재했습니다.</h3>
-          <p>긴 텍스트를 저장할 수 있는 CLOB 칼럼인데도 일부 행이 누락됐습니다. SQL*Loader 로그와 실패한 행을 원본과 대조해 보니 제어 파일에서 허용한 입력 길이가 원문보다 짧았습니다. 입력 길이를 늘린 뒤 이미 적재한 행이 중복되지 않도록 실패한 행만 다시 적재했습니다. 이후 적재 로그와 행 수를 대조했습니다.</p>
-          <h3>갱신 중 오류가 나도 기존 데이터가 남는지 확인했습니다.</h3>
-          <p>기존 행을 삭제한 뒤 새 행을 넣는 갱신 스크립트를 검토했습니다. 삽입이 실패해도 삭제가 확정될 수 있어, 오류가 나면 앞선 삭제까지 롤백하고 스크립트가 실패 상태로 종료되도록 수정했습니다. 테스트 테이블에서 삽입 오류를 일으켜 기존 행이 유지되는지와 셸이 실패를 감지하는지 확인했습니다.</p>
-          <ul class="tags"><li>Oracle</li><li>SQL*Loader</li><li>SQL*Plus</li><li>Shell</li></ul>
-        </div>
-      </details>
-      <details>
-        <summary><span class="period">2026.08 – 2026.10</span>
-          <span class="org"><strong>주택도시보증공사</strong><span>디지털혁신추진단TF 인턴</span></span>
-          <span class="summary"><span class="job-area">차세대 보증 업무시스템 검증</span><span class="outcome"><b>하루 약 50~100건</b>을 검증했습니다. 계약일자와 계약금액이 다른 사례를 보고하고 수정 후 다시 대조했습니다.</span></span><svg class="icon plus"><use href="#i-plus"/></svg></summary>
-        <div class="explain">
-          <p>보증상품별로 신청부터 심사와 발급까지 업무 순서를 따라가며 기존 시스템과 차세대 시스템의 화면을 비교했습니다.</p>
-          <h3>같은 보증 건의 계약일자와 금액이 달랐습니다.</h3>
-          <p>보증관리번호와 조건을 맞춰 다시 조회하고, 같은 상품의 다른 건에서도 차이가 나타나는지 살폈습니다. 담당자가 재현할 수 있도록 해당 화면과 두 시스템의 값을 나란히 정리해 전달했습니다. 수정 완료 안내를 받은 뒤 처음 발견한 건과 다른 보증 건을 다시 대조했습니다.</p>
-          <ul class="tags"><li>업무 시나리오 검증</li><li>데이터 정합성</li><li>재검증</li></ul>
-        </div>
-      </details>
-      <details>
-        <summary><span class="period">2025.08 – 2025.09</span>
-          <span class="org"><strong>아이나비시스템즈</strong><span>맵플랫폼개발 인턴</span></span>
-          <span class="summary"><span class="job-area">실내 안내도 심볼 10종 탐지 모델 학습과 검증</span><span class="outcome"><span class="scoreline"><span>최종 검증</span><span>mAP@0.5 <b>0.93</b></span><span>mAP@0.5:0.95 <b>0.85</b></span></span></span></span><svg class="icon plus"><use href="#i-plus"/></svg></summary>
-        <div class="explain work">
-          <p>실내 안내도에서 계단, 엘리베이터, 에스컬레이터 등 <strong class="key">심볼 10종을 탐지</strong>하도록 YOLO11을 파인튜닝했습니다. 기울어진 심볼도 방향에 맞춰 표시하는 회전 경계 상자(OBB) 모델을 사용했습니다.</p>
-          <h3>학습 데이터 준비와 라벨 검수</h3>
-          <p>OpenCV로 안내도를 흑백으로 변환했습니다. Python으로 이미지와 라벨 파일의 짝이 맞는지, 상자 좌표가 이미지 범위를 벗어나지 않는지 검사했습니다. 좌표가 맞아도 심볼 종류가 틀릴 수 있어 <strong class="key">원본 위에 상자와 분류명을 그려</strong> 직접 대조했습니다. 잘못된 라벨을 고친 뒤 같은 검사를 다시 실행했습니다.</p>
-          <h3>작은 심볼의 오인식과 검출 누락 비교</h3>
-          <p>라벨을 고친 뒤에도 작은 심볼에서 계단과 사람 모양이 잘 구분되지 않았습니다. 학습 데이터와 초기 가중치, 배치 크기를 고정하고 <strong class="key">학습 입력 크기 640과 960을</strong> 비교했습니다. 같은 검증 조건에서 혼동행렬과 예측 이미지를 대조하니 960에서 두 심볼을 바꿔 인식하거나 놓치는 경우가 줄었습니다.</p>
-          <h3>공유 GPU에서 중단된 학습 재개</h3>
-          <p>학습이 메모리 부족으로 멈췄을 때 오류 로그와 <code>nvidia-smi</code>로 GPU 메모리 사용량과 실행 중인 작업을 확인했습니다. 가용 메모리에 맞춰 배치 크기를 조정했습니다. 학습을 다시 실행한 뒤 로그와 메모리 사용량을 보며 정상적으로 진행되는지 확인했습니다.</p>
-          <h3>오류 유형별 분석과 팀 공유</h3>
-          <p>처음에는 주간 발표에서 전체 성능 지표를 중심으로 설명했습니다. 담당자 의견을 듣고 예측 이미지에서 <strong class="key">잘못 분류한 심볼과 놓친 심볼</strong>을 나눠 보여줬습니다. 라벨을 고칠지 학습 조건을 바꿀지 판단한 근거를 함께 제시했습니다.</p>
-          <div class="evaluation">
-            <p><strong>최종 모델 검증 결과</strong><br>심볼 10종 · 학습 입력 크기 1024</p>
-            <dl><div><dt>mAP@0.5</dt><dd>0.93</dd></div><div><dt>mAP@0.5:0.95</dt><dd>0.85</dd></div></dl>
-          </div>
-          <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLO11 OBB</li><li>Linux</li></ul>
         </div>
       </details>
     </div>
@@ -451,6 +499,11 @@
         </div>
         <p>안내 음성을 호출하고 1.2초 뒤에 음성 인식을 켰습니다. <strong class="key">그 전에 들어온 결과는 검색에서 제외</strong>했습니다. 안내가 다시 녹음되는 구간을 줄이면서 사용자가 오래 기다리지 않도록 정한 초기 설정값입니다.</p>
         <a class="source" href="https://github.com/GwakRY/visionofvision-navigation/blob/main/frontend/screens/navigation/NavigationScreen.js">음성 입력 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
+        <aside class="reflection" aria-labelledby="voice-next">
+          <span>개선안 · 미구현</span>
+          <h3 id="voice-next">안내 음성이 1.2초보다 길어진다면?</h3>
+          <p>기기나 발화 속도에 따라 안내가 끝나기 전에 녹음이 시작될 수 있습니다. 다시 구현한다면 안내가 끝났음을 알리는 <code>expo-speech</code>의 <code>onDone</code> 콜백에서 음성 인식을 시작하겠습니다. 안내가 중단되거나 오류가 나면 사용자가 다시 입력할 수 있는 상태로 돌려놓겠습니다.</p>
+        </aside>
       </div>
     </section>
     <section class="implementation" id="vision-guide" aria-labelledby="vision-guide-title" tabindex="-1">
@@ -688,7 +741,15 @@
         </figure>
         <p><strong class="key">해당 물품에 대한 본인의 구매 완료 이력</strong>이 없거나 조회에 실패하면 일반 구매 후기를 작성할 수 없도록 했습니다. 내역이 있으면 <strong class="key">거래 ID와 작성자 ID</strong>로 기존 후기를 조회했습니다. 팀원은 이 결과에 맞춰 후기 버튼과 작성 화면을 연결했습니다. 함께 후기를 제출해 구매 내역이 새로고침되고 버튼이 작성 완료 표시로 바뀌는지 확인했습니다.</p>
         <p>프로토타입에서는 구매 요청 시 물품을 대여할 수 있는지 한 번 더 확인합니다. 구매 문서를 완료 상태로 저장한 뒤 물품을 대여 불가로 바꿉니다. 실제 결제 승인은 구현 범위에서 제외했습니다.</p>
-        <a class="source" href="https://github.com/GwakRY/rentmate-contribution/blob/main/src/services/firestoreReviewService.ts">리뷰 처리 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
+        <div class="links">
+          <a class="source" href="https://github.com/GwakRY/rentmate-contribution/blob/main/src/services/firestoreReviewService.ts">리뷰 처리 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
+          <a class="source" href="https://github.com/GwakRY/rentmate-contribution/blob/main/src/services/firestorePurchaseService.ts">구매 처리 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
+        </div>
+        <aside class="reflection" aria-labelledby="purchase-next">
+          <span>개선안 · 미구현</span>
+          <h3 id="purchase-next">두 사람이 같은 물품을 동시에 빌리려 한다면?</h3>
+          <p>첫 번째 요청이 물품 상태를 바꾸기 전에 두 번째 요청도 같은 물품을 ‘대여 가능’으로 읽을 수 있습니다. 다시 구현한다면 Firestore 트랜잭션 안에서 물품 상태를 읽고, 대여 가능한 경우에만 구매 문서 생성과 물품 상태 변경을 함께 처리하겠습니다.</p>
+        </aside>
       </div>
     </section>
   </div>
