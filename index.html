@@ -18,13 +18,14 @@
       if (localStorage.getItem('gwakry-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script defer src="app.js?v=8"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9.2 9.2 0 1 1-10-10 7.4 7.4 0 0 0 10 10Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m-15.6 0 1.5-1.5M18.3 5.7l1.5-1.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
@@ -85,6 +86,7 @@
       <div class="actions">
         <a class="button" href="#projects">프로젝트 보기 <svg class="icon down"><use href="#i-arrow"/></svg></a>
         <a class="textlink" href="#experience">실무 경험 보기 <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="pdf-download" href="assets/portfolio.pdf" download="곽래영_포트폴리오.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PDF 다운로드</a>
       </div>
     </div>
     <div class="art" aria-hidden="true">

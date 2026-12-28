@@ -61,7 +61,10 @@ nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:calc(50% -
 .intro h1{font-size:clamp(74px,7.2vw,100px);letter-spacing:-.079em;line-height:1.17;margin:20px 0 23px -.055em}
 .stop{color:var(--accent);margin-left:.035em}
 .lead{font-size:clamp(18px,1.48vw,21px);letter-spacing:-.035em;line-height:1.7}
-.actions{gap:32px;margin-top:36px}
+.actions{gap:22px;margin-top:36px;white-space:nowrap}
+.pdf-download{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 15px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--accent);font-size:15px;font-weight:700;transition:border-color .2s,background .2s}
+.pdf-download:hover,.pdf-download:focus-visible{border-color:var(--accent);background:var(--tint)}
+[data-theme=dark] .pdf-download{border-radius:7px}
 .button,.textlink{font-size:16px;font-weight:700;gap:12px;min-height:48px}
 .button{height:54px;background:var(--accent);color:var(--on);border-radius:11px;padding:0 23px;gap:19px;box-shadow:0 5px 13px rgba(34,88,249,.12);transition:background .2s,transform .2s}
 [data-theme=dark] .button{box-shadow:none;border-radius:7px}
@@ -332,6 +335,20 @@ html:not(.js) :is(#theme,#copy-email,.switch,.preview,.demo-label){display:none}
  nav a{font-size:13px}
  .course{font-size:16px}
  .switch button{padding-inline:10px}
+}
+@media(max-width:1220px){
+ .intro .actions{column-gap:16px}
+ .actions .button,.actions .textlink,.pdf-download{font-size:15px;gap:8px}
+ .actions .button{padding-inline:15px;height:49px}
+ .pdf-download{min-height:49px;padding-inline:12px}
+}
+@media(min-width:701px) and (max-width:979px),(max-width:481px){
+ .intro .actions{display:grid;grid-template-columns:auto auto;width:fit-content;max-width:100%;gap:12px 22px}
+ .actions .pdf-download{grid-column:1/-1;min-height:45px}
+}
+@media(max-width:375px){
+ .intro .actions{column-gap:14px}
+ .actions .button,.actions .textlink{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}
