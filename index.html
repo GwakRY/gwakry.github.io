@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="곽래영 — 백엔드 개발과 데이터베이스 운영">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="곽래영의 백엔드 개발과 데이터베이스 운영 경험을 소개합니다. Oracle DB 적재 오류를 해결한 과정과 Flask로 개발한 즐겨찾기 API를 살펴보세요.">
+  <meta property="og:description" content="곽래영의 백엔드 개발과 데이터베이스 운영 포트폴리오. Oracle DB에서 데이터 정합성을 검증한 경험과 Flask로 개발한 즐겨찾기 API를 소개합니다.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script>
     document.documentElement.classList.add('js');
@@ -18,10 +18,10 @@
       if (localStorage.getItem('gwakry-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="preload" href="assets/bold.woff?v=11" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/regular.woff?v=11" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script defer src="app.js?v=11"></script>
+  <link rel="preload" href="assets/bold.woff?v=12" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/regular.woff?v=12" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script defer src="app.js?v=12"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -63,7 +63,6 @@
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.7"/><path d="m8 14-2 8 6-3 6 3-2-8m-6-5 1.4 1.5 3-3.2"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-16a3.6 3.6 0 0 1 0 7m2.5 2.5A5 5 0 0 1 22 18v2"/></symbol>
   <symbol id="i-upload-db" viewBox="0 0 24 24"><path d="M19 10V5c0-4-15-4-15 0v14c0 2 5 3 8 3M4 5c0 4 15 4 15 0M4 12c0 2 5 3 8 3m6-2v9m-3-6 3-3 3 3"/></symbol>
-  <symbol id="i-connect" viewBox="0 0 24 24"><path d="M2 12h5m10 0h5M7 8v8M17 8v8M7 9h4v6H7M11 11h3m-3 2h3"/></symbol>
 </svg>
 <a href="#main" class="skip">본문 바로가기</a>
 <header class="top">
@@ -90,12 +89,12 @@
       <p class="current-role"><strong>한국지식재산연구원</strong> <span>전문연구원</span></p>
     </div>
     <div class="intro">
-      <p class="lead"><strong>빠진 한 행</strong>도 그냥 넘기지 않습니다.</p>
-      <p class="intro-copy">Oracle DB를 운영하며 로그와 원본을 대조해 누락된 행만 복구했습니다. <br>시각장애인 AI 비서 앱에서는 Flask와 MySQL로 즐겨찾기 API를 개발했습니다.</p>
+      <p class="lead">문제의 <strong>원인을 끝까지</strong> 추적합니다.</p>
+      <p class="intro-copy">Flask와 MySQL로 API를 개발했고 지금은 Oracle DB를 운영합니다. <br>예상과 다른 값이 나오면 입력부터 저장까지 한 단계씩 확인합니다.</p>
       <div class="actions">
         <a class="button" href="#experience">실무 경험 보기 <svg class="icon down"><use href="#i-arrow"/></svg></a>
         <a class="textlink" href="#projects">프로젝트 보기 <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="pdf-download" href="assets/portfolio.pdf" download="곽래영_포트폴리오.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PDF 다운로드</a>
+        <a class="pdf-download" href="assets/portfolio.pdf?v=12" download="곽래영_포트폴리오.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PDF 다운로드</a>
       </div>
     </div>
   </section>
@@ -108,7 +107,7 @@
             <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-data-check"/></svg></span>
             <span class="org"><strong>한국지식재산연구원</strong><span>경제산업연구실 전문연구원 · 계약직</span><span class="period">2026.11 – 현재</span></span>
           </span>
-          <span class="work-summary"><strong class="job-area">Oracle DB 운영과 데이터 적재</strong><span class="outcome">SQL*Loader의 입력 길이를 조정해 실패한 행만 다시 적재했습니다. 갱신에 실패하면 기존 행을 보존하도록 스크립트를 수정했습니다.</span></span>
+          <span class="work-summary"><strong class="job-area">Oracle DB 운영과 데이터 적재</strong><span class="outcome">연구용 데이터를 적재하고 원본과 대조합니다. 계정별 권한과 저장 공간을 관리하고 분석에 필요한 항목을 명세서에 정리합니다.</span></span>
           <span class="results results-text">
             <span><span>SQL*Loader</span><b>선별 재적재</b></span>
             <span><span>SQL*Plus</span><b>오류 시 롤백</b></span>
@@ -116,20 +115,10 @@
           <span class="disclosure"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </summary>
         <div class="explain">
-          <p>연구용 서버와 Oracle DB의 계정, 권한, 저장 공간을 관리합니다. 지식재산 데이터를 적재한 뒤 원천 자료와 대조하고 분석에 필요한 항목과 예외를 테이블 명세서에 정리합니다.</p>
-          <h3>긴 글을 저장할 수 있는 CLOB인데 왜 일부 행이 빠졌을까?</h3>
-          <p>적재를 마친 뒤 원본과 행 수가 맞지 않았습니다. SQL*Loader 로그에 남은 <code>Field in data file exceeds maximum length</code> 오류를 단서로 실패한 행이 담긴 <code>.bad</code> 파일과 원본, 제어 파일(<code>.ctl</code>)을 대조했습니다. <strong class="key">제어 파일에 지정한 입력 길이보다 원문이 길어</strong> CLOB에 저장하기 전에 해당 행이 걸러졌습니다.</p>
-          <ol class="load-steps" aria-label="SQL*Loader 적재 누락 해결 과정">
-            <li><span>01</span><strong>입력 길이 조정</strong><span>원문 길이에 맞춰 .ctl 수정</span></li>
-            <li><span>02</span><strong>실패한 행만 재적재</strong><span>.bad 파일에 SKIP=0 적용</span></li>
-            <li><span>03</span><strong>누락과 중복 점검</strong><span>원본과 적재 결과 대조</span></li>
-          </ol>
-          <p>원본을 다시 넣으면 이미 적재된 행이 중복될 수 있어 실패한 행만 추렸습니다. 원본과 달리 <strong class="key">실패 파일에는 헤더가 없어</strong> 첫 행부터 읽도록 <code>SKIP=0</code>을 지정하고 기존 테이블에 <code>APPEND</code>로 추가했습니다. 최초 적재와 재적재 로그에서 각각 성공한 건수를 합산해 원본 레코드 수와 대조하고 테이블의 행 수도 확인했습니다.</p>
-          <h3 id="oracle-rollback" data-evidence>기존 행을 지운 뒤 새 행을 넣지 못하면 어떻게 될까?</h3>
-          <p>같은 등록번호의 기존 행을 삭제한 뒤 새 행을 삽입하는 스크립트를 점검했습니다. 삽입에 실패해도 다음 <code>COMMIT</code>이 실행되면 삭제만 확정될 수 있었습니다. SQL*Plus에서 오류가 발생하면 <strong class="key">앞선 삭제까지 롤백하고 셸에 실패를 알리도록</strong> SQL 파일 앞에 두 줄을 추가했습니다.</p>
-          <pre class="rollback-code"><code>WHENEVER SQLERROR EXIT FAILURE ROLLBACK
-WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
-          <p>테스트 테이블에서 기존 행을 삭제한 직후 일부러 삽입 오류를 냈습니다. 다시 조회하니 <strong class="key">삭제했던 행이 그대로 남아 있었습니다.</strong> 셸에서도 SQL*Plus의 종료 상태로 실패를 감지할 수 있었습니다.</p>
+          <h3>누락된 행만 다시 적재한 이유</h3>
+          <p>원본과 적재 건수가 달라 SQL*Loader 로그와 원문을 대조했습니다. 일부 행이 입력 길이 제한을 넘었습니다. 전체를 다시 넣으면 이미 저장된 행이 중복될 수 있어 입력 길이를 조정하고 <strong class="key">누락된 행만 다시 적재</strong>했습니다. 최초 적재와 재적재에 성공한 건수를 합쳐 원본 건수와 대조했습니다.</p>
+          <h3 id="oracle-rollback" data-evidence>갱신에 실패해도 기존 데이터가 남도록</h3>
+          <p>데이터를 교체할 때 새 값을 저장하지 못하면 기존 값까지 잃을 수 있었습니다. SQL*Plus에서 오류가 나면 <strong class="key">변경을 되돌리고 셸에 실패를 알리도록</strong> 수정했습니다. 테스트 테이블에서 오류를 재현해 기존 행이 남고 셸이 실패를 감지하는 것까지 확인했습니다.</p>
           <ul class="tags"><li>Oracle</li><li>SQL*Loader</li><li>SQL*Plus</li><li>Shell</li></ul>
         </div>
       </details>
@@ -139,7 +128,7 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
             <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
             <span class="org"><strong>주택도시보증공사</strong><span>디지털혁신추진단TF 인턴</span><span class="period">2026.08 – 2026.10</span></span>
           </span>
-          <span class="work-summary"><strong class="job-area">차세대 보증 업무시스템 검증</strong><span class="outcome">계약일자와 계약금액이 다른 사례를 찾아 재현 조건을 전달했습니다. 수정 후 두 시스템의 값을 다시 대조했습니다.</span></span>
+          <span class="work-summary"><strong class="job-area">차세대 보증 업무시스템 검증</strong><span class="outcome">보증 신청부터 심사와 발급까지 기존 시스템과 차세대 시스템의 처리 결과를 단계별로 비교했습니다.</span></span>
           <span class="results">
             <span><span>보증상품</span><b>5<small>종</small></b></span>
             <span><span>하루 검증량</span><b><small>약 </small>50~100<small>건</small></b></span>
@@ -147,18 +136,8 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
           <span class="disclosure"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </summary>
         <div class="explain">
-          <p>주택분양보증과 임대보증금보증 등 보증상품 5종을 검증했습니다. 상품별로 신청부터 심사와 발급까지 업무 순서를 따라가며 두 시스템의 화면을 비교했습니다.</p>
-          <h3>같은 보증 건의 계약일자와 계약금액이 달랐습니다.</h3>
-          <p>업무 단계가 달라 생긴 차이인지 확인하기 위해 <strong class="key">보증관리번호와 조회 조건을 맞춰</strong> 다시 조회했습니다. 같은 상품의 다른 건에서도 두 값이 달라지는지 살폈습니다.</p>
-          <figure class="system-check">
-            <figcaption>동일한 보증 건의 발급 결과 비교</figcaption>
-            <div class="system-pair">
-              <span><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>기존 시스템</span>
-              <span><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>차세대 시스템</span>
-            </div>
-            <div class="checked-fields"><span>불일치 항목</span><strong>계약일자</strong><strong>계약금액</strong></div>
-          </figure>
-          <p>담당자가 차이를 재현할 수 있도록 해당 화면과 두 시스템의 값을 나란히 정리해 전달했습니다. 수정 완료 안내를 받은 뒤 <strong class="key">처음 발견한 건과 같은 상품의 다른 건</strong>을 다시 대조했습니다.</p>
+          <h3>두 시스템의 결과가 다를 때</h3>
+          <p>같은 업무 단계에서 조회 조건을 맞춘 뒤 <strong class="key">같은 상품의 다른 사례에서도 차이가 나는지</strong> 확인했습니다. 담당자가 차이를 재현할 수 있도록 두 화면과 조회 조건을 정리해 전달했습니다. 수정 후에는 처음 발견한 건과 관련 사례를 다시 대조했습니다.</p>
           <ul class="tags"><li>업무 시나리오 검증</li><li>데이터 정합성</li><li>재검증</li></ul>
         </div>
       </details>
@@ -168,31 +147,19 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
             <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-detection"/></svg></span>
             <span class="org"><strong>아이나비시스템즈</strong><span>맵플랫폼개발 인턴</span><span class="period">2025.08 – 2025.09</span></span>
           </span>
-          <span class="work-summary"><strong class="job-area">YOLO11로 실내 안내도 심볼 10종 탐지</strong><span class="outcome">Python으로 라벨 좌표 검사를 자동화하고 학습 입력 크기별로 작은 심볼의 오인식과 검출 누락을 비교했습니다.</span></span>
-          <span class="results"><span class="sr-only">최종 모델 검증 결과, 학습 입력 크기 1024</span>
-            <span><span>mAP@0.5</span><b>0.93</b></span>
-            <span><span>mAP@0.5:0.95</span><b>0.85</b></span>
+          <span class="work-summary"><strong class="job-area">실내 안내도 심볼 탐지 모델 학습</strong><span class="outcome">작은 심볼을 잘못 분류하거나 놓치는 원인을 찾기 위해 학습 데이터를 검수하고 입력 크기별 예측 결과를 비교했습니다.</span></span>
+          <span class="results results-text">
+            <span><span>Python</span><b>좌표 검사 자동화</b></span>
+            <span><span>YOLO</span><b>오류 분석</b></span>
           </span>
           <span class="disclosure"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></span>
         </summary>
-        <div class="explain work">
-          <p>실내 안내도에서 계단, 엘리베이터, 에스컬레이터 등 <strong class="key">심볼 10종을 탐지</strong>하도록 YOLO11을 파인튜닝했습니다. 기울어진 심볼도 방향에 맞춰 표시하는 회전 경계 상자(OBB) 모델을 사용했습니다.</p>
-          <h3>학습 데이터 준비와 라벨 검수</h3>
-          <p>OpenCV로 안내도를 흑백으로 변환했습니다. Python으로 이미지와 라벨 파일의 짝이 맞는지, 상자 좌표가 이미지 범위를 벗어나지 않는지 검사했습니다. 좌표가 맞아도 심볼 종류가 틀릴 수 있어 <strong class="key">원본 위에 상자와 분류명을 그려</strong> 직접 대조했습니다. 잘못된 라벨을 고친 뒤 같은 검사를 다시 실행했습니다.</p>
-          <h3>작은 심볼의 오인식과 검출 누락 비교</h3>
-          <p>라벨을 고친 뒤에도 작은 심볼에서 계단과 사람 모양이 잘 구분되지 않았습니다. 학습 데이터와 초기 가중치, 배치 크기를 고정하고 <strong class="key">학습 입력 크기 640과 960을</strong> 비교했습니다. 같은 검증 조건에서 혼동행렬과 예측 이미지를 대조하니 960에서 두 심볼을 바꿔 인식하거나 놓치는 경우가 줄었습니다.</p>
-          <h3>공유 GPU에서 중단된 학습 재개</h3>
-          <p>학습이 메모리 부족으로 멈췄을 때 오류 로그와 <code>nvidia-smi</code>로 GPU 메모리 사용량과 실행 중인 작업을 확인했습니다. 가용 메모리에 맞춰 배치 크기를 조정했습니다. 학습을 다시 실행한 뒤 로그와 메모리 사용량을 보며 정상적으로 진행되는지 확인했습니다.</p>
-          <h3>오류 유형별 분석과 팀 공유</h3>
-          <p>처음에는 주간 발표에서 전체 성능 지표를 중심으로 설명했습니다. 담당자 의견을 듣고 예측 이미지에서 <strong class="key">잘못 분류한 심볼과 놓친 심볼</strong>을 나눠 보여줬습니다. 라벨을 고칠지 학습 조건을 바꿀지 판단한 근거를 함께 제시했습니다.</p>
-          <div class="evaluation">
-            <p><strong>최종 모델 검증 결과</strong><br>심볼 10종 · 학습 입력 크기 1024</p>
-            <dl>
-              <div><dt>mAP@0.5</dt><dd><meter min="0" max="1" value="0.93" aria-hidden="true"></meter>0.93</dd></div>
-              <div><dt>mAP@0.5:0.95</dt><dd><meter min="0" max="1" value="0.85" aria-hidden="true"></meter>0.85</dd></div>
-            </dl>
-          </div>
-          <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLO11 OBB</li><li>Linux</li></ul>
+        <div class="explain">
+          <h3>좌표 검사로 찾기 어려운 라벨 오류</h3>
+          <p>OpenCV로 안내도를 전처리하고 Python으로 라벨 좌표가 이미지 범위 안에 있는지 검사했습니다. 좌표가 맞아도 심볼의 종류가 틀릴 수 있어 <strong class="key">원본에 상자와 분류명을 표시</strong>해 잘못된 라벨을 찾아 고쳤습니다.</p>
+          <h3>잘못 분류한 심볼과 놓친 심볼 구분</h3>
+          <p>같은 학습 데이터로 YOLO 모델의 입력 크기를 바꿔 가며 결과를 비교했습니다. 혼동행렬과 예측 이미지를 대조해 <strong class="key">다른 종류로 분류한 경우와 아예 검출하지 못한 경우</strong>를 나눠 팀에 공유했습니다.</p>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLO</li><li>Linux</li></ul>
         </div>
       </details>
     </div>
@@ -243,7 +210,7 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
           <div class="cap"><h3 id="rentmate-name">RentMate</h3></div>
           <p class="project-kind">중고 물품을 빌리고 빌려주는 웹 서비스</p>
           <p class="card-role"><span>담당</span>React 프론트엔드 개발 및 Firestore 거래 로직 구현</p>
-          <p class="card-result">물품 ID와 구매자 ID로 거래 이력을 확인해 구매를 마친 사람만 후기를 쓸 수 있도록 했습니다.</p>
+          <p class="card-result">물품 ID와 구매자 ID로 거래 이력을 조회해 후기 작성 가능 여부를 판별했습니다.</p>
           <ul class="tags"><li>React</li><li>TypeScript</li><li>Firestore</li><li>Firebase Storage</li></ul>
           <div class="project-actions">
             <button type="button" data-watch="rentmate" aria-haspopup="dialog" aria-label="RentMate 시연 보기" class="demo-label"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>시연 보기</button>
@@ -296,9 +263,7 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
           <li><a href="#vision-save" aria-label="Python – VisionOfVision 즐겨찾기 API" title="VisionOfVision 즐겨찾기 API"><span class="tech-logo logo-python" aria-hidden="true"></span>Python</a></li>
           <li><a href="#vision-save" aria-label="Flask – VisionOfVision 즐겨찾기 API" title="VisionOfVision 즐겨찾기 API"><span class="tech-logo logo-flask" aria-hidden="true"></span>Flask</a></li>
           <li><a href="#movielens" aria-label="FastAPI – MovieLens 평점 조회" title="MovieLens 평점 조회"><span class="tech-logo logo-fastapi" aria-hidden="true"></span>FastAPI</a></li>
-          <li><a href="#java-study" aria-label="Java – 자바기반응용프로그래밍 수업" title="자바기반응용프로그래밍 수업"><span class="tech-logo logo-java" aria-hidden="true"></span>Java</a></li>
-          <li><a href="#spring-study" aria-label="Spring Boot – SEEDS 스터디" title="SEEDS 스터디"><span class="tech-logo logo-springboot" aria-hidden="true"></span>Spring Boot</a></li>
-          <li><a href="#web-study" aria-label="JSP – 인터넷 프로그래밍 수업" title="인터넷 프로그래밍 수업"><span class="tech-logo logo-java" aria-hidden="true"></span>JSP</a></li>
+          <li><a href="#java-study" aria-label="Java 전공 수업 – 자바기반응용프로그래밍" title="자바기반응용프로그래밍 수업"><span class="tech-logo logo-java" aria-hidden="true"></span>Java <small>전공 수업</small></a></li>
         </ul>
       </div>
       <div class="skill">
@@ -309,7 +274,6 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
           <li><a href="#vision-save" aria-label="MySQL – VisionOfVision 즐겨찾기 API" title="VisionOfVision 즐겨찾기 API"><span class="tech-logo logo-mysql" aria-hidden="true"></span>MySQL</a></li>
           <li><a href="#rent-review" aria-label="Firestore – RentMate 구매와 리뷰 처리" title="RentMate 구매와 리뷰 처리"><span class="tech-logo logo-firebase" aria-hidden="true"></span>Firestore</a></li>
           <li><a href="#kiip" aria-label="SQL*Loader – 한국지식재산연구원 데이터 적재" title="한국지식재산연구원 데이터 적재"><svg class="icon" aria-hidden="true"><use href="#i-upload-db"/></svg>SQL*Loader</a></li>
-          <li><a href="#web-study" aria-label="JDBC – 인터넷 프로그래밍 수업" title="인터넷 프로그래밍 수업"><svg class="icon" aria-hidden="true"><use href="#i-connect"/></svg>JDBC</a></li>
         </ul>
       </div>
       <div class="skill">
@@ -325,7 +289,7 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
         <h3><span class="tile"><svg class="icon"><use href="#i-server"/></svg></span>서버와 자동화</h3>
         <ul class="tags">
           <li><a href="#linux-shell" aria-label="Linux – Linux 미니 셸 구현" title="Linux 미니 셸 구현"><span class="tech-logo logo-linux" aria-hidden="true"></span>Linux</a></li>
-          <li><a href="#oracle-rollback" aria-label="Shell – 한국지식재산연구원 갱신 스크립트" title="한국지식재산연구원 갱신 스크립트"><svg class="icon" aria-hidden="true"><use href="#i-shell"/></svg>Shell</a></li>
+          <li><a href="#oracle-rollback" aria-label="Shell – 한국지식재산연구원 데이터 갱신 검증" title="한국지식재산연구원 데이터 갱신 검증"><svg class="icon" aria-hidden="true"><use href="#i-shell"/></svg>Shell</a></li>
           <li><a href="#vision-server" aria-label="AWS EC2 – VisionOfVision 서버 운영" title="VisionOfVision 서버 운영"><span class="tech-logo logo-ec2" aria-hidden="true"></span>AWS EC2</a></li>
           <li><a href="#vision-server" aria-label="Git – VisionOfVision 서버 운영" title="VisionOfVision 서버 운영"><span class="tech-logo logo-git" aria-hidden="true"></span>Git</a></li>
           <li><a href="#vision-server" aria-label="GitHub Actions – VisionOfVision 서버 운영" title="VisionOfVision 서버 운영"><span class="tech-logo logo-githubactions" aria-hidden="true"></span>GitHub Actions</a></li>
@@ -342,7 +306,6 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
         <h3><span class="tile"><svg class="icon"><use href="#i-shell"/></svg></span>시스템과 네트워크</h3>
         <ul class="tags">
           <li><a href="#linux-shell" aria-label="C – Linux 미니 셸 구현" title="Linux 미니 셸 구현"><span class="tech-logo logo-c" aria-hidden="true"></span>C</a></li>
-          <li><a href="#cpp-study" aria-label="C++ – 객체지향프로그래밍 수업" title="객체지향프로그래밍 수업"><span class="tech-logo logo-cplusplus" aria-hidden="true"></span>C++</a></li>
           <li><a href="#tcp-socket" aria-label="TCP/IP – TCP 소켓 프로그래밍" title="TCP 소켓 프로그래밍"><svg class="icon" aria-hidden="true"><use href="#i-net"/></svg>TCP/IP</a></li>
         </ul>
       </div>
@@ -354,20 +317,10 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
       <div>
         <h3>학력과 연구 활동</h3>
         <ul>
-          <li><strong>인하대학교 컴퓨터공학과 졸업</strong><span>2020.03 – 2026.08</span></li>
+          <li><strong>인하대학교 컴퓨터공학과 졸업</strong><span>2020.03 – 2026.08</span>
+          <p id="java-study" data-evidence>전공 수업 · 자바기반응용프로그래밍(Java)</p></li>
           <li><strong>컴퓨터 지능 보안 연구실 학부연구생</strong><span>2024.07 – 2024.12</span>
           <p>AI와 보안 분야 논문을 읽고 주간 세미나에서 연구 방법과 실험 결과를 발표했습니다.</p></li>
-          <li>
-            <details class="learning" id="learning">
-              <summary>전공 수업과 스터디<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-              <dl>
-                <div id="cpp-study" data-evidence><dt>C++</dt><dd>객체지향프로그래밍 1·2</dd></div>
-                <div id="java-study" data-evidence><dt>Java</dt><dd>자바기반응용프로그래밍</dd></div>
-                <div id="web-study" data-evidence><dt>JSP · JDBC</dt><dd>인터넷 프로그래밍</dd></div>
-                <div id="spring-study" data-evidence><dt>Spring Boot</dt><dd>IT 연합동아리 SEEDS에서 스터디 참여</dd></div>
-              </dl>
-            </details>
-          </li>
         </ul>
       </div>
       <div>
@@ -401,7 +354,7 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
           <dl>
             <div><dt>음성 검색</dt><dd>React Native에서 음성 인식 결과를 TMAP 장소 검색에 연결하고 첫 번째 결과의 좌표로 경로를 요청했습니다.</dd></div>
             <div><dt>보행 안내</dt><dd>GPS 위치에 따라 이동 방향과 거리를 음성으로 안내하고 경로를 벗어나면 다시 탐색하도록 구현했습니다.</dd></div>
-            <div><dt>즐겨찾기</dt><dd>Flask와 MySQL로 기기별 즐겨찾기 API를 만들었습니다. 즐겨찾기 ID와 기기 ID를 함께 조회 조건에 넣어 해당 기기에 등록된 항목만 수정하거나 삭제할 수 있도록 했습니다.</dd></div>
+            <div><dt>즐겨찾기</dt><dd>Flask와 MySQL로 기기별 즐겨찾기 API를 만들었습니다. 수정하거나 삭제할 항목을 찾을 때는 즐겨찾기 ID와 기기 ID를 함께 조회 조건에 넣었습니다.</dd></div>
           </dl>
         </div>
         <a class="source" href="https://github.com/GwakRY/visionofvision-navigation"><svg class="icon"><use href="#i-git"/></svg> 개인 기여 코드 보기 <svg class="icon"><use href="#i-up-right"/></svg></a>
@@ -550,13 +503,8 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
             <p>테스트한 기기에서 사용자가 침묵하면 검색이 시작되지 않았고, 청취가 시작된 뒤 장소를 말하면 해당 목적지를 검색했습니다.</p>
           </div>
         </div>
-        <p>안내 음성을 호출하고 1.2초 뒤에 음성 인식을 켰습니다. <strong class="key">그 전에 들어온 결과는 검색에서 제외</strong>했습니다. 안내가 다시 녹음되는 구간을 줄이면서 사용자가 오래 기다리지 않도록 정한 초기 설정값입니다.</p>
+        <p>안내 음성을 호출한 뒤 1.2초 동안 <strong class="key">음성 입력을 검색에서 제외</strong>했습니다. 대기 시간이 고정되어 있어 기기에 따라 안내가 끝나기 전에 녹음이 시작될 수 있습니다.</p>
         <a class="source" href="https://github.com/GwakRY/visionofvision-navigation/blob/main/frontend/screens/navigation/NavigationScreen.js">음성 입력 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
-        <aside class="reflection" aria-labelledby="voice-next">
-          <span>개선안 · 미구현</span>
-          <h3 id="voice-next">안내 음성이 1.2초보다 길어진다면?</h3>
-          <p>기기나 발화 속도에 따라 안내가 끝나기 전에 녹음이 시작될 수 있습니다. 다시 구현한다면 안내가 끝났음을 알리는 <code>expo-speech</code>의 <code>onDone</code> 콜백에서 음성 인식을 시작하겠습니다. 안내가 중단되거나 오류가 나면 사용자가 다시 입력할 수 있는 상태로 돌려놓겠습니다.</p>
-        </aside>
       </div>
     </section>
     <section class="implementation" id="vision-guide" aria-labelledby="vision-guide-title" tabindex="-1">
@@ -607,7 +555,7 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
           <h2>직접 구현한 기능</h2>
           <dl>
             <div><dt>물품 등록</dt><dd>사진을 Firebase Storage에 병렬로 올리고 모든 사진의 URL을 모아 물품 정보에 저장했습니다.</dd></div>
-            <div><dt>거래와 후기</dt><dd>Firestore에서 대여 가능 여부를 다시 확인하고 구매자의 거래 이력에 따라 후기 작성을 제한했습니다.</dd></div>
+            <div><dt>거래와 후기</dt><dd>Firestore에서 대여 가능 여부를 다시 확인했습니다. 구매 이력과 기존 후기를 조회해 후기 작성 가능 여부를 판단했습니다.</dd></div>
             <div><dt>실시간 채팅</dt><dd>Firestore에서 메시지 변경을 구독해 채팅방과 대화 목록을 갱신하고 읽음 상태를 반영했습니다.</dd></div>
           </dl>
         </div>
@@ -793,22 +741,17 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
         <button type="button" class="replay" data-replay="rent-review" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>후기 작성 시연</button>
       </div>
       <div class="prose">
-        <p>같은 물품을 여러 사람이 볼 수 있어, 물품 정보만으로는 누가 리뷰를 쓸 수 있는지 알 수 없었습니다. 팀원과 완료된 거래 이력과 기존 후기 유무를 기준으로 버튼을 어떻게 표시할지 정했습니다.</p>
+        <p>물품 정보만으로는 누가 거래를 마쳤는지 알 수 없었습니다. 팀원과 함께 구매 이력과 기존 후기 유무에 따라 버튼을 어떻게 표시할지 정했습니다.</p>
         <figure class="diagram">
           <figcaption>일반 구매 리뷰의 작성 조건</figcaption>
           <ol class="flow"><li>물품과 구매자<small>itemId · buyerId</small></li><li>거래 완료 확인<small>completed</small></li><li>기존 후기 확인<small>hasReview</small></li></ol>
         </figure>
-        <p><strong class="key">해당 물품에 대한 본인의 구매 완료 이력</strong>이 없거나 조회에 실패하면 일반 구매 후기를 작성할 수 없도록 했습니다. 내역이 있으면 <strong class="key">거래 ID와 작성자 ID</strong>로 기존 후기를 조회했습니다. 팀원은 이 결과에 맞춰 후기 버튼과 작성 화면을 연결했습니다. 함께 후기를 제출해 구매 내역이 새로고침되고 버튼이 작성 완료 표시로 바뀌는지 확인했습니다.</p>
-        <p>프로토타입에서는 구매 요청 시 물품을 대여할 수 있는지 한 번 더 확인합니다. 구매 문서를 완료 상태로 저장한 뒤 물품을 대여 불가로 바꿉니다. 실제 결제 승인은 구현 범위에서 제외했습니다.</p>
+        <p>일반 구매 후기를 등록할 때 <strong class="key">구매 완료 이력이 없거나 조회에 실패하면</strong> 저장을 중단했습니다. 구매 내역에서는 <strong class="key">구매 ID와 작성자 ID</strong>로 기존 후기를 조회했습니다. 팀원은 이 결과에 맞춰 버튼과 작성 화면을 연결했습니다. 함께 후기를 제출해 구매 내역에 ‘후기 작성 완료’가 표시되는지 확인했습니다.</p>
+        <p>프로토타입에서는 대여 가능 여부를 확인한 뒤 구매 문서 저장과 물품 상태 변경을 순서대로 처리합니다. 두 작업 사이에 다른 요청이 들어오면 중복 거래가 발생할 수 있습니다. 실제 결제 승인은 구현 범위에서 제외했습니다.</p>
         <div class="links">
           <a class="source" href="https://github.com/GwakRY/rentmate-contribution/blob/main/src/services/firestoreReviewService.ts">리뷰 처리 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
           <a class="source" href="https://github.com/GwakRY/rentmate-contribution/blob/main/src/services/firestorePurchaseService.ts">구매 처리 코드 <svg class="icon"><use href="#i-up-right"/></svg></a>
         </div>
-        <aside class="reflection" aria-labelledby="purchase-next">
-          <span>개선안 · 미구현</span>
-          <h3 id="purchase-next">두 사람이 같은 물품을 동시에 빌리려 한다면?</h3>
-          <p>첫 번째 요청이 물품 상태를 바꾸기 전에 두 번째 요청도 같은 물품을 ‘대여 가능’으로 읽을 수 있습니다. 다시 구현한다면 Firestore 트랜잭션 안에서 물품 상태를 읽고, 대여 가능한 경우에만 구매 문서 생성과 물품 상태 변경을 함께 처리하겠습니다.</p>
-        </aside>
       </div>
     </section>
   </div>

@@ -110,8 +110,7 @@
     } else if (scrollToTop) {
       scrollTo({ top: 0, behavior });
     } else {
-      const destination = target.closest('.learning') || target;
-      destination.scrollIntoView({ block: 'start', behavior: story || disclosure ? 'instant' : behavior });
+      target.scrollIntoView({ block: 'start', behavior: story || disclosure ? 'instant' : behavior });
     }
     syncNav();
   }
