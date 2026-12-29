@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="곽래영 — 백엔드 개발과 데이터베이스 운영">
   <meta property="og:type" content="website">
-  <meta property="og:description" content="작은 차이도 그냥 넘기지 않습니다. 원인을 찾고, 해결됐는지 끝까지 확인합니다.">
+  <meta property="og:description" content="곽래영의 백엔드 개발과 데이터베이스 운영 경험을 소개합니다. Oracle DB 적재 오류를 해결한 과정과 Flask로 개발한 즐겨찾기 API를 살펴보세요.">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script>
     document.documentElement.classList.add('js');
@@ -18,8 +18,10 @@
       if (localStorage.getItem('gwakry-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script defer src="app.js?v=8"></script>
+  <link rel="preload" href="assets/bold.woff?v=11" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/regular.woff?v=11" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script defer src="app.js?v=11"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -66,7 +68,7 @@
 <a href="#main" class="skip">본문 바로가기</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="곽래영 포트폴리오 홈">
+    <a class="brand" href="#home" aria-label="GwakRY 곽래영 포트폴리오 홈">
       <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M15 1.7a2 2 0 012 0l13 7.1a1 1 0 010 1.8L17 17.7a2 2 0 01-2 0L2 10.6a1 1 0 010-1.8Z M1.5 14.8l13.5 7.4a2 2 0 002 0l13.5-7.4v6.7a2 2 0 01-1 1.7L17 30a2 2 0 01-2 0L2.5 23.2a2 2 0 01-1-1.7Z"/></svg>
       GwakRY
     </a>
@@ -82,32 +84,31 @@
 <main id="main" tabindex="-1">
 <div id="home" class="page wrap">
   <section class="hero" aria-labelledby="name">
+    <div class="identity">
+      <p class="eyebrow">백엔드 개발 · 데이터베이스 운영</p>
+      <h1 id="name">곽래영<span class="stop" aria-hidden="true">.</span></h1>
+      <p class="current-role"><strong>한국지식재산연구원</strong> <span>전문연구원</span></p>
+    </div>
     <div class="intro">
-      <p class="eyebrow">Backend Development &amp; Database Operations</p>
-      <h1 id="name">곽래영<span class="stop">.</span></h1>
-      <p class="lead">작은 차이도 그냥 넘기지 않습니다.<br>원인을 찾고, 해결됐는지 끝까지 확인합니다.</p>
-      <p class="current-role"><span>현재 <strong>한국지식재산연구원</strong>에서</span> <span>Oracle DB 운영과 데이터 적재를 맡고 있습니다.</span></p>
+      <p class="lead"><strong>빠진 한 행</strong>도 그냥 넘기지 않습니다.</p>
+      <p class="intro-copy">Oracle DB를 운영하며 로그와 원본을 대조해 누락된 행만 복구했습니다. <br>시각장애인 AI 비서 앱에서는 Flask와 MySQL로 즐겨찾기 API를 개발했습니다.</p>
       <div class="actions">
         <a class="button" href="#experience">실무 경험 보기 <svg class="icon down"><use href="#i-arrow"/></svg></a>
         <a class="textlink" href="#projects">프로젝트 보기 <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="pdf-download" href="assets/portfolio.pdf" download="곽래영_포트폴리오.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>PDF 다운로드</a>
       </div>
     </div>
-    <div class="art" aria-hidden="true">
-      <img class="light" src="assets/stack.svg" alt="" width="700" height="500">
-      <img class="dark" src="assets/wave.svg" alt="" width="700" height="500">
-    </div>
   </section>
   <section id="experience" class="section" aria-labelledby="experience-title">
     <h2 id="experience-title">실무 경험<span class="count">03</span></h2>
     <div class="jobs">
-      <details>
+      <details id="kiip">
         <summary>
           <span class="employer">
             <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-data-check"/></svg></span>
             <span class="org"><strong>한국지식재산연구원</strong><span>경제산업연구실 전문연구원 · 계약직</span><span class="period">2026.11 – 현재</span></span>
           </span>
-          <span class="work-summary"><strong class="job-area">Oracle DB 운영과 데이터 적재</strong><span class="outcome">입력 길이 제한으로 빠진 행만 다시 적재했습니다. 갱신 실패 시 기존 행이 유지되도록 스크립트를 수정했습니다.</span></span>
+          <span class="work-summary"><strong class="job-area">Oracle DB 운영과 데이터 적재</strong><span class="outcome">SQL*Loader의 입력 길이를 조정해 실패한 행만 다시 적재했습니다. 갱신에 실패하면 기존 행을 보존하도록 스크립트를 수정했습니다.</span></span>
           <span class="results results-text">
             <span><span>SQL*Loader</span><b>선별 재적재</b></span>
             <span><span>SQL*Plus</span><b>오류 시 롤백</b></span>
@@ -116,19 +117,23 @@
         </summary>
         <div class="explain">
           <p>연구용 서버와 Oracle DB의 계정, 권한, 저장 공간을 관리합니다. 지식재산 데이터를 적재한 뒤 원천 자료와 대조하고 분석에 필요한 항목과 예외를 테이블 명세서에 정리합니다.</p>
-          <h3>긴 텍스트를 담을 수 있는 CLOB인데 왜 일부 행이 빠졌을까?</h3>
-          <p>SQL*Loader 로그에서 필드 길이 초과 오류를 발견했습니다. 실패한 행을 원본과 대조해 보니 <strong class="key">제어 파일의 입력 길이가 원문보다 짧아</strong> DB에 저장하기 전에 적재가 실패했습니다. 이미 들어간 행이 중복되지 않도록 실패한 행만 다시 처리했습니다.</p>
+          <h3>긴 글을 저장할 수 있는 CLOB인데 왜 일부 행이 빠졌을까?</h3>
+          <p>적재를 마친 뒤 원본과 행 수가 맞지 않았습니다. SQL*Loader 로그에 남은 <code>Field in data file exceeds maximum length</code> 오류를 단서로 실패한 행이 담긴 <code>.bad</code> 파일과 원본, 제어 파일(<code>.ctl</code>)을 대조했습니다. <strong class="key">제어 파일에 지정한 입력 길이보다 원문이 길어</strong> CLOB에 저장하기 전에 해당 행이 걸러졌습니다.</p>
           <ol class="load-steps" aria-label="SQL*Loader 적재 누락 해결 과정">
-            <li><span>01</span><strong>오류 원인 확인</strong><span>실패 행과 원본 대조</span></li>
-            <li><span>02</span><strong>입력 길이 조정</strong><span>실패한 행만 다시 적재</span></li>
-            <li><span>03</span><strong>적재 결과 검증</strong><span>적재 로그와 행 수 대조</span></li>
+            <li><span>01</span><strong>입력 길이 조정</strong><span>원문 길이에 맞춰 .ctl 수정</span></li>
+            <li><span>02</span><strong>실패한 행만 재적재</strong><span>.bad 파일에 SKIP=0 적용</span></li>
+            <li><span>03</span><strong>누락과 중복 점검</strong><span>원본과 적재 결과 대조</span></li>
           </ol>
-          <h3>갱신에 실패해도 기존 행은 남도록</h3>
-          <p>기존 행을 삭제한 뒤 새 행을 넣는 갱신 스크립트를 점검했습니다. 삽입에 실패해도 삭제가 확정될 수 있어 SQL*Plus에서 <strong class="key">오류가 나면 앞선 삭제까지 롤백</strong>하고 실패 상태로 종료하도록 수정했습니다. 테스트 테이블에서 삽입 오류를 일으켜 기존 행이 남고 셸이 실패를 감지하는지 확인했습니다.</p>
+          <p>원본을 다시 넣으면 이미 적재된 행이 중복될 수 있어 실패한 행만 추렸습니다. 원본과 달리 <strong class="key">실패 파일에는 헤더가 없어</strong> 첫 행부터 읽도록 <code>SKIP=0</code>을 지정하고 기존 테이블에 <code>APPEND</code>로 추가했습니다. 최초 적재와 재적재 로그에서 각각 성공한 건수를 합산해 원본 레코드 수와 대조하고 테이블의 행 수도 확인했습니다.</p>
+          <h3 id="oracle-rollback" data-evidence>기존 행을 지운 뒤 새 행을 넣지 못하면 어떻게 될까?</h3>
+          <p>같은 등록번호의 기존 행을 삭제한 뒤 새 행을 삽입하는 스크립트를 점검했습니다. 삽입에 실패해도 다음 <code>COMMIT</code>이 실행되면 삭제만 확정될 수 있었습니다. SQL*Plus에서 오류가 발생하면 <strong class="key">앞선 삭제까지 롤백하고 셸에 실패를 알리도록</strong> SQL 파일 앞에 두 줄을 추가했습니다.</p>
+          <pre class="rollback-code"><code>WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK</code></pre>
+          <p>테스트 테이블에서 기존 행을 삭제한 직후 일부러 삽입 오류를 냈습니다. 다시 조회하니 <strong class="key">삭제했던 행이 그대로 남아 있었습니다.</strong> 셸에서도 SQL*Plus의 종료 상태로 실패를 감지할 수 있었습니다.</p>
           <ul class="tags"><li>Oracle</li><li>SQL*Loader</li><li>SQL*Plus</li><li>Shell</li></ul>
         </div>
       </details>
-      <details>
+      <details id="hug">
         <summary>
           <span class="employer">
             <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
@@ -157,7 +162,7 @@
           <ul class="tags"><li>업무 시나리오 검증</li><li>데이터 정합성</li><li>재검증</li></ul>
         </div>
       </details>
-      <details>
+      <details id="inavi">
         <summary>
           <span class="employer">
             <span class="work-icon"><svg class="icon" aria-hidden="true"><use href="#i-detection"/></svg></span>
@@ -201,8 +206,8 @@
           <circle cx="53" cy="203" r="20" fill="#ffffff66"/><circle cx="53" cy="203" r="9" fill="#3b67f7" stroke="white" stroke-width="4"/>
           <g transform="translate(491 134) rotate(12)"><path d="M0 0C-4 -6 -22 -23 -22 -36a22 22 0 0 1 44 0C22 -23 4 -6 0 0" fill="#fff"/><circle cy="-36" r="8.5" fill="#5380ff"/></g></svg>
           <div class="mock devices">
-            <div class="phone"><img src="assets/navigation-route-map.png" alt="" width="244" height="495"></div>
-            <div class="phone"><img src="assets/navigation-guidance.png" alt="" width="501" height="1024"></div>
+            <div class="phone"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/navigation-route-map.png" alt="" width="244" height="495"></div>
+            <div class="phone"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/navigation-guidance.png" alt="" width="501" height="1024"></div>
           </div>
         </div>
         <div class="project-info">
@@ -225,8 +230,8 @@
       <div class="project-card" role="group" aria-labelledby="rentmate-name">
         <div class="cover rent" aria-hidden="true">
           <div class="mock windows">
-            <div class="browser"><i></i><img src="assets/rentmate-home.webp" width="1152" height="648" alt=""></div>
-            <div class="browser"><i></i><img src="assets/rentmate-item-detail.png" width="502" height="327" alt=""></div>
+            <div class="browser"><i></i><img loading="lazy" decoding="async" fetchpriority="low" src="assets/rentmate-home.webp" width="1152" height="648" alt=""></div>
+            <div class="browser"><i></i><img loading="lazy" decoding="async" fetchpriority="low" src="assets/rentmate-item-detail.png" width="502" height="327" alt=""></div>
           </div>
         </div>
         <div class="project-info">
@@ -249,7 +254,7 @@
     </div>
     <h3 class="minor">전공 개인 프로젝트</h3>
     <div class="list school">
-      <details>
+      <details id="movielens">
         <summary><span class="tile"><svg class="icon"><use href="#i-film"/></svg></span><span class="course">MovieLens</span><span class="summary">영화별 평균과 개인 평점을 구분하는 SQL 설계</span><svg class="icon plus"><use href="#i-plus"/></svg></summary>
         <div class="explain">
           <p class="meta">2024.03 – 2024.06 <span>데이터베이스</span></p>
@@ -258,7 +263,7 @@
           <a class="source" href="https://github.com/GwakRY/movielens-database-web-service">GitHub에서 코드 보기 <svg class="icon"><use href="#i-up-right"/></svg></a>
         </div>
       </details>
-      <details>
+      <details id="linux-shell">
         <summary><span class="tile"><svg class="icon"><use href="#i-shell"/></svg></span><span class="course">Linux System Programming</span><span class="summary">미니 셸의 프로세스 제어와 디렉터리 탐색기 구현</span><svg class="icon plus"><use href="#i-plus"/></svg></summary>
         <div class="explain">
           <p class="meta">2024.09 – 2024.12 <span>리눅스 프로그래밍</span></p>
@@ -267,7 +272,7 @@
           <a class="source" href="https://github.com/GwakRY/linux-system-programming">GitHub에서 코드 보기 <svg class="icon"><use href="#i-up-right"/></svg></a>
         </div>
       </details>
-      <details>
+      <details id="tcp-socket">
         <summary><span class="tile"><svg class="icon"><use href="#i-net"/></svg></span><span class="course">TCP Socket Programming</span><span class="summary">Echo 서버의 부분 전송과 연결 종료 처리</span><svg class="icon plus"><use href="#i-plus"/></svg></summary>
         <div class="explain">
           <p class="meta">2024.09 – 2024.12 <span>컴퓨터 네트워크</span></p>
@@ -280,31 +285,66 @@
     </div>
   </section>
   <section id="skills" class="section skills" aria-labelledby="skills-heading">
-    <h2 id="skills-heading">기술 스택</h2>
+    <div class="skills-head">
+      <h2 id="skills-heading">기술 스택</h2>
+      <p>기술을 선택하면 관련 경험으로 이동합니다.</p>
+    </div>
     <div class="skill-list">
       <div class="skill">
         <h3><span class="tile"><svg class="icon"><use href="#i-code"/></svg></span>백엔드</h3>
-        <ul class="tags"><li><span class="tech-logo logo-python" aria-hidden="true"></span>Python</li><li><span class="tech-logo logo-flask" aria-hidden="true"></span>Flask</li><li><span class="tech-logo logo-fastapi" aria-hidden="true"></span>FastAPI</li><li><span class="tech-logo logo-java" aria-hidden="true"></span>Java</li><li><span class="tech-logo logo-springboot" aria-hidden="true"></span>Spring Boot</li><li><span class="tech-logo logo-java" aria-hidden="true"></span>JSP</li></ul>
+        <ul class="tags">
+          <li><a href="#vision-save" aria-label="Python – VisionOfVision 즐겨찾기 API" title="VisionOfVision 즐겨찾기 API"><span class="tech-logo logo-python" aria-hidden="true"></span>Python</a></li>
+          <li><a href="#vision-save" aria-label="Flask – VisionOfVision 즐겨찾기 API" title="VisionOfVision 즐겨찾기 API"><span class="tech-logo logo-flask" aria-hidden="true"></span>Flask</a></li>
+          <li><a href="#movielens" aria-label="FastAPI – MovieLens 평점 조회" title="MovieLens 평점 조회"><span class="tech-logo logo-fastapi" aria-hidden="true"></span>FastAPI</a></li>
+          <li><a href="#java-study" aria-label="Java – 자바기반응용프로그래밍 수업" title="자바기반응용프로그래밍 수업"><span class="tech-logo logo-java" aria-hidden="true"></span>Java</a></li>
+          <li><a href="#spring-study" aria-label="Spring Boot – SEEDS 스터디" title="SEEDS 스터디"><span class="tech-logo logo-springboot" aria-hidden="true"></span>Spring Boot</a></li>
+          <li><a href="#web-study" aria-label="JSP – 인터넷 프로그래밍 수업" title="인터넷 프로그래밍 수업"><span class="tech-logo logo-java" aria-hidden="true"></span>JSP</a></li>
+        </ul>
       </div>
       <div class="skill">
         <h3><span class="tile"><svg class="icon"><use href="#i-db"/></svg></span>데이터베이스</h3>
-        <ul class="tags"><li><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>SQL</li><li><span class="tech-logo logo-oracle" aria-hidden="true"></span>Oracle</li><li><span class="tech-logo logo-mysql" aria-hidden="true"></span>MySQL</li><li><span class="tech-logo logo-firebase" aria-hidden="true"></span>Firestore</li><li><svg class="icon" aria-hidden="true"><use href="#i-upload-db"/></svg>SQL*Loader</li><li><svg class="icon" aria-hidden="true"><use href="#i-connect"/></svg>JDBC</li></ul>
+        <ul class="tags">
+          <li><a href="#movielens" aria-label="SQL – MovieLens 평점 조회" title="MovieLens 평점 조회"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>SQL</a></li>
+          <li><a href="#kiip" aria-label="Oracle – 한국지식재산연구원 데이터 적재" title="한국지식재산연구원 데이터 적재"><span class="tech-logo logo-oracle" aria-hidden="true"></span>Oracle</a></li>
+          <li><a href="#vision-save" aria-label="MySQL – VisionOfVision 즐겨찾기 API" title="VisionOfVision 즐겨찾기 API"><span class="tech-logo logo-mysql" aria-hidden="true"></span>MySQL</a></li>
+          <li><a href="#rent-review" aria-label="Firestore – RentMate 구매와 리뷰 처리" title="RentMate 구매와 리뷰 처리"><span class="tech-logo logo-firebase" aria-hidden="true"></span>Firestore</a></li>
+          <li><a href="#kiip" aria-label="SQL*Loader – 한국지식재산연구원 데이터 적재" title="한국지식재산연구원 데이터 적재"><svg class="icon" aria-hidden="true"><use href="#i-upload-db"/></svg>SQL*Loader</a></li>
+          <li><a href="#web-study" aria-label="JDBC – 인터넷 프로그래밍 수업" title="인터넷 프로그래밍 수업"><svg class="icon" aria-hidden="true"><use href="#i-connect"/></svg>JDBC</a></li>
+        </ul>
       </div>
       <div class="skill">
         <h3><span class="tile"><svg class="icon"><use href="#i-app"/></svg></span>웹과 모바일</h3>
-        <ul class="tags"><li><span class="tech-logo logo-javascript" aria-hidden="true"></span>JavaScript</li><li><span class="tech-logo logo-typescript" aria-hidden="true"></span>TypeScript</li><li><span class="tech-logo logo-react" aria-hidden="true"></span>React</li><li><span class="tech-logo logo-react" aria-hidden="true"></span>React Native</li></ul>
+        <ul class="tags">
+          <li><a href="#vision-search" aria-label="JavaScript – VisionOfVision 음성 검색" title="VisionOfVision 음성 검색"><span class="tech-logo logo-javascript" aria-hidden="true"></span>JavaScript</a></li>
+          <li><a href="#rent-listing" aria-label="TypeScript – RentMate 물품 등록" title="RentMate 물품 등록"><span class="tech-logo logo-typescript" aria-hidden="true"></span>TypeScript</a></li>
+          <li><a href="#rent-chat" aria-label="React – RentMate 실시간 채팅" title="RentMate 실시간 채팅"><span class="tech-logo logo-react" aria-hidden="true"></span>React</a></li>
+          <li><a href="#vision-guide" aria-label="React Native – VisionOfVision 보행 안내" title="VisionOfVision 보행 안내"><span class="tech-logo logo-react" aria-hidden="true"></span>React Native</a></li>
+        </ul>
       </div>
       <div class="skill">
         <h3><span class="tile"><svg class="icon"><use href="#i-server"/></svg></span>서버와 자동화</h3>
-        <ul class="tags"><li><span class="tech-logo logo-linux" aria-hidden="true"></span>Linux</li><li><svg class="icon" aria-hidden="true"><use href="#i-shell"/></svg>Shell</li><li><span class="tech-logo logo-ec2" aria-hidden="true"></span>AWS EC2</li><li><span class="tech-logo logo-git" aria-hidden="true"></span>Git</li><li><span class="tech-logo logo-githubactions" aria-hidden="true"></span>GitHub Actions</li></ul>
+        <ul class="tags">
+          <li><a href="#linux-shell" aria-label="Linux – Linux 미니 셸 구현" title="Linux 미니 셸 구현"><span class="tech-logo logo-linux" aria-hidden="true"></span>Linux</a></li>
+          <li><a href="#oracle-rollback" aria-label="Shell – 한국지식재산연구원 갱신 스크립트" title="한국지식재산연구원 갱신 스크립트"><svg class="icon" aria-hidden="true"><use href="#i-shell"/></svg>Shell</a></li>
+          <li><a href="#vision-server" aria-label="AWS EC2 – VisionOfVision 서버 운영" title="VisionOfVision 서버 운영"><span class="tech-logo logo-ec2" aria-hidden="true"></span>AWS EC2</a></li>
+          <li><a href="#vision-server" aria-label="Git – VisionOfVision 서버 운영" title="VisionOfVision 서버 운영"><span class="tech-logo logo-git" aria-hidden="true"></span>Git</a></li>
+          <li><a href="#vision-server" aria-label="GitHub Actions – VisionOfVision 서버 운영" title="VisionOfVision 서버 운영"><span class="tech-logo logo-githubactions" aria-hidden="true"></span>GitHub Actions</a></li>
+        </ul>
       </div>
       <div class="skill">
         <h3><span class="tile"><svg class="icon"><use href="#i-cv"/></svg></span>컴퓨터 비전</h3>
-        <ul class="tags"><li><span class="tech-logo logo-opencv" aria-hidden="true"></span>OpenCV</li><li><span class="tech-logo logo-yolo" aria-hidden="true"></span>YOLO</li></ul>
+        <ul class="tags">
+          <li><a href="#inavi" aria-label="OpenCV – 아이나비시스템즈 실내 안내도 심볼 탐지" title="아이나비시스템즈 실내 안내도 심볼 탐지"><span class="tech-logo logo-opencv" aria-hidden="true"></span>OpenCV</a></li>
+          <li><a href="#inavi" aria-label="YOLO – 아이나비시스템즈 실내 안내도 심볼 탐지" title="아이나비시스템즈 실내 안내도 심볼 탐지"><span class="tech-logo logo-yolo" aria-hidden="true"></span>YOLO</a></li>
+        </ul>
       </div>
       <div class="skill">
         <h3><span class="tile"><svg class="icon"><use href="#i-shell"/></svg></span>시스템과 네트워크</h3>
-        <ul class="tags"><li><span class="tech-logo logo-c" aria-hidden="true"></span>C</li><li><span class="tech-logo logo-cplusplus" aria-hidden="true"></span>C++</li><li><svg class="icon" aria-hidden="true"><use href="#i-net"/></svg>TCP/IP</li></ul>
+        <ul class="tags">
+          <li><a href="#linux-shell" aria-label="C – Linux 미니 셸 구현" title="Linux 미니 셸 구현"><span class="tech-logo logo-c" aria-hidden="true"></span>C</a></li>
+          <li><a href="#cpp-study" aria-label="C++ – 객체지향프로그래밍 수업" title="객체지향프로그래밍 수업"><span class="tech-logo logo-cplusplus" aria-hidden="true"></span>C++</a></li>
+          <li><a href="#tcp-socket" aria-label="TCP/IP – TCP 소켓 프로그래밍" title="TCP 소켓 프로그래밍"><svg class="icon" aria-hidden="true"><use href="#i-net"/></svg>TCP/IP</a></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -317,6 +357,17 @@
           <li><strong>인하대학교 컴퓨터공학과 졸업</strong><span>2020.03 – 2026.08</span></li>
           <li><strong>컴퓨터 지능 보안 연구실 학부연구생</strong><span>2024.07 – 2024.12</span>
           <p>AI와 보안 분야 논문을 읽고 주간 세미나에서 연구 방법과 실험 결과를 발표했습니다.</p></li>
+          <li>
+            <details class="learning" id="learning">
+              <summary>전공 수업과 스터디<svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <dl>
+                <div id="cpp-study" data-evidence><dt>C++</dt><dd>객체지향프로그래밍 1·2</dd></div>
+                <div id="java-study" data-evidence><dt>Java</dt><dd>자바기반응용프로그래밍</dd></div>
+                <div id="web-study" data-evidence><dt>JSP · JDBC</dt><dd>인터넷 프로그래밍</dd></div>
+                <div id="spring-study" data-evidence><dt>Spring Boot</dt><dd>IT 연합동아리 SEEDS에서 스터디 참여</dd></div>
+              </dl>
+            </details>
+          </li>
         </ul>
       </div>
       <div>
@@ -388,7 +439,8 @@
       </section>
     </div>
   </header>
-  <section class="architecture" aria-labelledby="vov-arch">
+  <section class="architecture" id="vision-server" data-evidence data-view="vov-detail" aria-labelledby="vov-arch">
+    <p class="case-scope">VisionOfVision <span>Git · GitHub Actions · AWS EC2</span></p>
     <div class="arch-title">
       <h2 id="vov-arch">프로젝트 아키텍처</h2>
       <div class="arch-switch" role="group" aria-label="VisionOfVision 구조도 선택">
@@ -471,13 +523,14 @@
             </div>
           </li>
         </ol>
-        <p class="arch-foot">GitHub Actions를 수동으로 실행하면 EC2의 소스 코드가 갱신됩니다. Flask는 시작할 때 접속 정보를 읽어 MySQL에 연결합니다.</p>
+        <p class="arch-foot">GitHub Actions를 수동으로 실행하면 EC2에서 Git으로 main 브랜치의 소스 코드를 가져옵니다. Flask는 시작할 때 접속 정보를 읽어 MySQL에 연결합니다.</p>
       </div>
     </figure>
   </section>
   <div class="story">
     <section class="implementation" id="vision-search" aria-labelledby="vision-search-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">VisionOfVision <span>JavaScript · React Native</span></p>
         <h2 id="vision-search-title">목적지를 말하지 않았는데 <br>왜 검색이 시작됐을까?</h2>
         <button type="button" class="replay" data-replay="vision-search" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>목적지 검색 시연</button>
       </div>
@@ -508,6 +561,7 @@
     </section>
     <section class="implementation" id="vision-guide" aria-labelledby="vision-guide-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">VisionOfVision <span>React Native · TMAP</span></p>
         <h2 id="vision-guide-title">길을 벗어나면 <br>안내 경로를 다시 계산</h2>
         <button type="button" class="replay" data-replay="vision-guide" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>보행 안내 시연</button>
       </div>
@@ -519,6 +573,7 @@
     </section>
     <section class="implementation" id="vision-save" aria-labelledby="vision-save-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">VisionOfVision <span>Python · Flask · MySQL</span></p>
         <h2 id="vision-save-title">도착한 순간에 <br>즐겨찾기 등록을 안내하도록</h2>
         <button type="button" class="replay" data-replay="vision-save" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>즐겨찾기 시연</button>
       </div>
@@ -684,6 +739,7 @@
   <div class="story">
     <section class="implementation" id="rent-browse" aria-labelledby="rent-browse-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">RentMate <span>React · Firestore</span></p>
         <h2 id="rent-browse-title">카테고리별 물품을 <br>최신순으로 정렬</h2>
         <button type="button" class="replay" data-replay="rent-browse" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>물품 탐색 시연</button>
       </div>
@@ -695,6 +751,7 @@
     </section>
     <section class="implementation" id="rent-listing" aria-labelledby="rent-listing-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">RentMate <span>TypeScript · Firebase Storage</span></p>
         <h2 id="rent-listing-title">여러 요청 중 하나가 <br>실패하면 어떻게 할까?</h2>
         <button type="button" class="replay" data-replay="rent-listing" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>물품 등록 시연</button>
       </div>
@@ -720,6 +777,7 @@
     </section>
     <section class="implementation" id="rent-chat" aria-labelledby="rent-chat-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">RentMate <span>React · Firestore</span></p>
         <h2 id="rent-chat-title">채팅 화면을 나가면 <br>메시지 구독도 해제</h2>
         <button type="button" class="replay" data-replay="rent-chat" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>실시간 채팅 시연</button>
       </div>
@@ -730,6 +788,7 @@
     </section>
     <section class="implementation" id="rent-review" aria-labelledby="rent-review-title" tabindex="-1">
       <div class="story-heading">
+        <p class="case-scope">RentMate <span>TypeScript · Firestore</span></p>
         <h2 id="rent-review-title">완료된 거래에만 <br>후기 작성 버튼 표시</h2>
         <button type="button" class="replay" data-replay="rent-review" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>후기 작성 시연</button>
       </div>

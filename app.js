@@ -33,8 +33,9 @@
     if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label', a.textContent.trim() + ' (새 창)');
   });
 
-  // Each case has a shareable URL fragment that also works from a local file.
-  const known = [home, ...all('.case, .implementation, .section, footer, #main')];
+  // Skill links use the same shareable fragments as projects and demos.
+  const known = [home, ...all('.case, .implementation, .section, footer, #main, details[id], [data-evidence]')];
+  const skillLinks = all('.skill a', home);
   function syncNav() {
     let section = current === home ? '' : '#projects';
     const top = $('.top').offsetHeight + 100;
@@ -46,7 +47,8 @@
     const atEnd = innerHeight + scrollY >= html.scrollHeight - 3;
     if (atEnd && (current === home || location.hash === '#contact')) {
       // On wide screens both sections can fit at the end of the page.
-      section = location.hash === '#about' ? '#about' : '#contact';
+      const about = document.getElementById(location.hash.slice(1))?.closest('#about');
+      section = about ? '#about' : '#contact';
     }
     for (const a of nav) {
       if (a.hash === section) a.setAttribute('aria-current', 'location');
@@ -72,6 +74,14 @@
     const scrollToTop = target === home || target === next || target.id === 'main';
     current = next;
     pages.forEach(page => { page.hidden = page !== next; });
+    const disclosure = target.closest('details');
+    if (disclosure) disclosure.open = true;
+    const architecture = target.closest('.architecture');
+    if (architecture && target.dataset.view) {
+      const control = all('.arch-switch button', architecture)
+        .find(button => button.getAttribute('aria-controls') === target.dataset.view);
+      control?.click();
+    }
     reels.forEach(reel => reel.render(story ? target.id : null));
     $('.implementation.is-current')?.classList.remove('is-current');
     if (story) {
@@ -82,19 +92,26 @@
     document.title = current === home ? initialTitle : $('h1', current).textContent + ' — 곽래영';
     html.classList.add('ready');
     const back = action === 'history' ? history.state : null;
-    if (action !== 'load' || story) {
+    const skill = next === home && back?.skillIndex >= 0 ? skillLinks[back.skillIndex] : null;
+    if (action !== 'load' || story || disclosure || architecture) {
       const opener = next === home && back?.project
         ? all('.feature', home).find(link => link.hash === back.project) : null;
-      if (!opener) target.tabIndex = -1;
-      (opener || target).focus({ preventScroll: true });
+      const focus = skill || opener || (target === disclosure ? $('summary', disclosure) : target);
+      if (focus === target) target.tabIndex = -1;
+      focus.focus({ preventScroll: true });
     }
     const behavior = !reduced.matches && !changed && action === 'click' ? 'smooth' : 'instant';
-    if (Number.isFinite(back?.returnY)) {
+    if (skill) {
+      // Opening a work sample can move the skills section by several screens.
+      const top = skill.getBoundingClientRect().top + scrollY - back.skillTop;
+      scrollTo({ top, behavior: 'instant' });
+    } else if (Number.isFinite(back?.returnY)) {
       scrollTo({ top: back.returnY, behavior: 'instant' });
     } else if (scrollToTop) {
       scrollTo({ top: 0, behavior });
     } else {
-      target.scrollIntoView({ block: 'start', behavior: story ? 'instant' : behavior });
+      const destination = target.closest('.learning') || target;
+      destination.scrollIntoView({ block: 'start', behavior: story || disclosure ? 'instant' : behavior });
     }
     syncNav();
   }
@@ -106,7 +123,9 @@
       try {
         // Save the page we are leaving before the next view changes its height.
         const project = a.classList.contains('feature') ? hash : null;
-        history.replaceState({ ...history.state, returnY: scrollY, project }, '', location.href);
+        const skillIndex = skillLinks.indexOf(a);
+        const skillTop = skillIndex < 0 ? null : a.getBoundingClientRect().top;
+        history.replaceState({ returnY: scrollY, project, skillIndex, skillTop }, '', location.href);
         history.pushState(null, '', hash);
       }
       catch { location.hash = hash; }
@@ -115,6 +134,21 @@
   }));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('hashchange', () => route(location.hash, 'history'));
+
+  // Keep the card dimensions fixed while the offscreen screenshots wait.
+  const covers = all('.project-card .cover');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-near');
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '320px 0px' });
+    covers.forEach(cover => observer.observe(cover));
+  } else {
+    covers.forEach(cover => cover.classList.add('is-near'));
+  }
 
   // Drawing a running <img> onto a canvas only retrieves the first GIF frame.
   // The portfolio GIFs use cumulative, transparent patches. Give each patch its
